@@ -3837,7 +3837,8 @@ It contains a `paging` entry with paging information, and an `executions` entry 
       "argstring": "-opt1 testvalue -opt2 a",
       "successfulNodes": [
         "madmartigan.local"
-      ]
+      ],
+      "jobDeleted": false
     },
     ...
 }
@@ -3877,6 +3878,8 @@ The `job` section contains `options` if an `argstring` value is set (**API v10 a
 
 **Since API v13**: The `serverUUID` will indicate the server UUID
 if executed in cluster mode.
+
+**Since API v57**: `jobDeleted` is `true` when the execution belongs to a Job that has since been deleted, and `false` otherwise.
 
 ### Execution Info
 
@@ -3927,7 +3930,8 @@ With `Content-Type: application/json`, a single object:
   ],
   "failedNodes": [
     "nodec","noded"
-  ]
+  ],
+  "jobDeleted": false
 }
 ```
 

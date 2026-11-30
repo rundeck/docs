@@ -55,6 +55,7 @@ API versions below `{{$apiDepVersion}}` are *deprecated*.  Clients using earlier
 ### Version 57
 
 * Updated Endpoints:
+  * [`GET /api/V/job/[ID]/executions`][/api/V/job/\[ID\]/executions], [`GET /api/V/execution/[ID]`][/api/V/execution/\[ID\]], [`GET /api/V/project/[PROJECT]/executions`][/api/V/project/\[PROJECT\]/executions] and [`GET /api/V/project/[PROJECT]/executions/running`][/api/V/project/\[PROJECT\]/executions/running] - Execution responses include a `jobDeleted` boolean, `true` when the execution's Job has been deleted.
   * [`GET /api/V/plugin/list`][GET /api/V/plugin/list] - Plugin list response `providerMetadata` now includes `groupBy` and `groupIconUrl` fields for plugin UI grouping
   * [`GET /api/V/plugin/detail/[SERVICE]/[PROVIDER]`][GET /api/V/plugin/detail/\[SERVICE\]/\[PROVIDER\]] - Plugin detail response `providerMetadata` now includes `groupBy` and `groupIconUrl` fields for plugin UI grouping
   * [`GET /api/V/executions/metrics`][/api/V/executions/metrics]
