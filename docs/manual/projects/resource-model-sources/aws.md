@@ -129,6 +129,10 @@ You can also input **`ALL_REGIONS`** and this will retrieve instances from all t
 To load nodes faster when many regions are queried, enable **Query Node Instances in Parallel**.
 For the full list of endpoints, see [Amazon EC2 Regions and Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#ec2_region).
 
+::: tip
+If a region cannot be queried, for example because the credentials are denied access to it, that region is skipped. Nodes from the other regions are still loaded, and the failure is reported as a node source error. If every region fails, no nodes are loaded.
+:::
+
 ### Integrating with Multiple AWS Accounts in a Single Project
 It is possible to retrieve nodes from multiple AWS accounts in a single Rundeck project.
 After configuring the **AWS / EC2 / Resource Model** node source (**AWS EC2 Resources** in the Community plugin) with credentials for a given AWS Account, simply click on **Add a new Node Source** and select the same option _again_ - this time configuring it with credentials for your other AWS Account.
