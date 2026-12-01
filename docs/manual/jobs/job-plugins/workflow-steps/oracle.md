@@ -41,11 +41,11 @@ Start the VM instance.
 
 ### Oracle / VM / Stop
 
-Start the VM instance.
+Stop the VM instance.
 
 ### Oracle / VM / Restart
 
-Start the VM instance.
+Restart the VM instance.
 
 ### Oracle / VM / Terminate
 
