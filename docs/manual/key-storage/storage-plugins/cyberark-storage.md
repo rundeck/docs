@@ -279,3 +279,32 @@ CCP Mode requires the explicit configuration of the availability check path that
 ```
 
 :::
+
+## Troubleshooting
+
+### Key not found
+
+If a key cannot be read from CyberArk, the plugin reports it as **not found**. In CCP mode this includes a safe or object that does not exist, and an AppID that is not authorized to read the account. The plugin writes a warning to its log with the HTTP status, the safe, the object, and the CCP `ErrorCode` and `ErrorMsg` values. These details never include the secret itself. Check the warning to see why CyberArk rejected the request.
+
+In REST mode, the plugin logs on again automatically when the logon token expires. The request that finds the expired token is repeated with the new token.
+
+### Enable debug logging
+
+To see how the plugin connects to CyberArk, set the log level for the plugin's logger to `debug` in the `log4j2.properties` file of the process that runs the plugin:
+
+```properties
+logger.cyberark.name = com.rundeck.storage.plugin.cyberark
+logger.cyberark.level = debug
+logger.cyberark.additivity = false
+logger.cyberark.appenderRef.rundeck.ref = rundeck
+```
+
+Debug logging records:
+
+- The mode and URLs the plugin uses at startup.
+- Each logon step.
+- Each PasswordVault and CCP request, with its HTTP method, URL, status, and timing, and the safe and account that were looked up.
+
+Set the level to `trace` to also log the request headers. The `Authorization` header is redacted.
+
+Passwords, logon tokens and request or response bodies are never written to the log.
