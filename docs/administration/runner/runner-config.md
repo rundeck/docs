@@ -59,15 +59,15 @@ java -Drunner.rundeck.overrideTempDir=true -Drunner.dirs.tmp=/your/custom/dir -j
 
 ## Performance tuning for high-throughput Runners
 
-When a Runner handles a large volume of concurrent operations or produces a large volume of log output, the default configuration may not be sufficient. In that case, the server can emit the error:
+When a Runner handles a large volume of concurrent operations, produces a large volume of log output, or polls an oversized invocation payload, the default configuration may not be sufficient. In that case, the server can emit the error:
 
-```
+```text
 Failed: IOFailure: Runner did not deliver reports in the configured timeout period
 ```
 
-This error means the server did not receive any status report from the Runner for a consecutive 10-minute window for an in-flight operation. It typically indicates that the Runner is saturated, not that the operation itself hung.
+This error means the server did not receive any status report from the Runner for a consecutive 10-minute window for an in-flight operation. It typically indicates either that the Runner is saturated under load or that the Runner's HTTP client failed while fetching a large invocation payload (see [HTTP client tuning](#http-client-tuning)), rather than that the operation itself hung.
 
-The properties below are the main levers available to increase capacity and avoid this class of error. All of them are JVM system properties — pass them with `-D` on the Runner command line (or via `command:` in Docker Compose).
+The properties below are the main levers available to increase capacity and avoid this class of error. All of them can be passed as JVM system properties with `-D` on the Runner command line (or via `application.yml` and container environment variables, as shown in later sections).
 
 :::tip
 To confirm which bottleneck is causing the timeout before tuning, consult the [Runner Metrics Reference](/administration/runner/runner-management/runner-metrics.md). It documents the operation-queue and report-delivery metrics that show saturation building before the server times out.
@@ -118,7 +118,7 @@ java -Drunner.reporter.sendRate=1s -Drunner.reporter.sendBatchSize=2000 -jar pd-
 
 ### HTTP client tuning
 
-The Runner uses a Micronaut HTTP client to deliver reports and poll for new operations. Under load, the default connection pool and timeouts may be too small.
+The Runner uses a Micronaut HTTP client to deliver reports and poll `/api/40/runner/invocations` for new operations. Under high concurrency or when jobs dispatch large invocation payloads, the default connection pool, response size limit, and read timeouts may be too small.
 
 #### `micronaut.http.client.pool.max-connections`
 
@@ -132,11 +132,24 @@ The Runner uses a Micronaut HTTP client to deliver reports and poll for new oper
 * **Purpose:** Maximum time a thread will wait for a free connection in the pool before failing.
 * **When to increase:** When you see intermittent `HttpClientException` or "connection not available" errors under load. Increase together with `max-connections`.
 
+#### `micronaut.http.client.max-content-length`
+
+* **Default:** `10MB` (`10485760` bytes)
+* **Purpose:** Maximum HTTP response body size the Runner accepts from the Rundeck server, including invocation payloads returned by `/api/40/runner/invocations`.
+* **When to increase:** When workflow steps (`nodeStep: false`) or plugins target large node inventories, or include extensive node attributes or bundled Key Storage secrets, causing the invocation payload to exceed 10 MiB. When this limit is exceeded, the Runner logs `io.micronaut.http.client.exceptions.ContentLengthExceededException: ... The received length [...] exceeds the maximum allowed content length [10485760]`, the invocation is never executed, and the step fails on the server after 10 minutes with `IOFailure: Runner did not deliver reports in the configured timeout period`.
+* **Caveats:** Raising `max-content-length` alone is usually not sufficient for large invocations because serializing and transferring a multi-megabyte payload can also exceed the default 60-second read timeouts. Increase [`micronaut.http.client.read-timeout`](#micronaut-http-client-read-timeout), [`micronaut.http.client.read-idle-timeout`](#micronaut-http-client-read-idle-timeout), and [`-Xmx`](#configure-java-heap-size) together. Accepts Micronaut size values (such as `50MB`) or raw byte counts (such as `52428800`).
+
 #### `micronaut.http.client.read-timeout`
 
 * **Default:** `60s`
-* **Purpose:** Maximum time to wait for a single HTTP response from the server.
-* **When to increase:** Only when the network path to the server is slow or the server is under heavy load and legitimately takes longer to acknowledge batched reports.
+* **Purpose:** Maximum time to wait for a single HTTP response from the server to complete.
+* **When to increase:** When the network path to the server is slow, when the server is under heavy load and takes longer to acknowledge batched reports, or when polling large invocation payloads. If you raise `micronaut.http.client.max-content-length` for large invocations without also raising `read-timeout` and [`micronaut.http.client.read-idle-timeout`](#micronaut-http-client-read-idle-timeout) (for example, to `300s`), the Runner can still fail during polling with `io.micronaut.http.client.exceptions.ReadTimeoutException: Read Timeout` and trigger the 10-minute report timeout.
+
+#### `micronaut.http.client.read-idle-timeout`
+
+* **Default:** `60s`
+* **Purpose:** Maximum time an open HTTP connection may remain idle while reading a response from the server before closing.
+* **When to increase:** Increase together with [`micronaut.http.client.read-timeout`](#micronaut-http-client-read-timeout) (for example, to `300s`) and [`micronaut.http.client.max-content-length`](#micronaut-http-client-max-content-length) when tuning a Runner to fetch large invocation payloads so server-side serialization or transfer pauses do not close the polling connection prematurely.
 
 #### `micronaut.http.client.connect-timeout`
 
@@ -145,12 +158,23 @@ The Runner uses a Micronaut HTTP client to deliver reports and poll for new oper
 
 Example — expand the HTTP pool for a high-concurrency Runner:
 
-```
+```bash
 java \
   -Drunner.operations.maxRunning=100 \
   -Dmicronaut.http.client.pool.max-connections=120 \
   -Dmicronaut.http.client.pool.acquire-timeout=30s \
   -Xmx8g \
+  -jar pd-runner.jar
+```
+
+Example — raise response size and read timeouts for large invocation payloads (over 10 MiB):
+
+```bash
+java \
+  -Dmicronaut.http.client.max-content-length=50MB \
+  -Dmicronaut.http.client.read-timeout=300s \
+  -Dmicronaut.http.client.read-idle-timeout=300s \
+  -Xmx6g \
   -jar pd-runner.jar
 ```
 
@@ -173,7 +197,10 @@ micronaut:
     client:
       pool:
         max-connections: 120
-      read-timeout: 60s
+      # Large invocation payloads (50 MiB limit and 300s read timeouts)
+      max-content-length: 50MB
+      read-timeout: 300s
+      read-idle-timeout: 300s
       connect-timeout: 10s
 ```
 
@@ -191,7 +218,7 @@ You can combine YAML configuration with command-line properties. Command-line pr
 
 For Docker deployments, it's easier to use environment variables instead of mounting YAML files. Micronaut automatically maps environment variables to configuration properties using the following convention:
 
-- Replace `.` with `_`
+- Replace `.` and `-` with `_`
 - Use uppercase letters
 - Nested properties use `_` as separator
 
@@ -210,6 +237,10 @@ services:
       - RUNNER_OPERATIONS_MAXRUNNING=100
       # HTTP client pool
       - MICRONAUT_HTTP_CLIENT_POOL_MAX_CONNECTIONS=120
+      # Large invocation payloads (50 MiB limit and 300s read timeouts)
+      - MICRONAUT_HTTP_CLIENT_MAX_CONTENT_LENGTH=52428800
+      - MICRONAUT_HTTP_CLIENT_READ_TIMEOUT=300s
+      - MICRONAUT_HTTP_CLIENT_READ_IDLE_TIMEOUT=300s
 ```
 
 **Docker run command**
@@ -222,6 +253,9 @@ docker run \
   -e RUNNER_RUNDECK_SERVER_TOKEN=<your-api-token> \
   -e RUNNER_OPERATIONS_MAXRUNNING=100 \
   -e MICRONAUT_HTTP_CLIENT_POOL_MAX_CONNECTIONS=120 \
+  -e MICRONAUT_HTTP_CLIENT_MAX_CONTENT_LENGTH=52428800 \
+  -e MICRONAUT_HTTP_CLIENT_READ_TIMEOUT=300s \
+  -e MICRONAUT_HTTP_CLIENT_READ_IDLE_TIMEOUT=300s \
   rundeckpro/runner:6.3.0
 ```
 
