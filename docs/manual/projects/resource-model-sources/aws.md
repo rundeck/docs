@@ -130,7 +130,7 @@ To load nodes faster when many regions are queried, enable **Query Node Instance
 For the full list of endpoints, see [Amazon EC2 Regions and Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#ec2_region).
 
 ::: tip
-If a region cannot be queried, for example because the credentials are denied access to it, that region is skipped. Nodes from the other regions are still loaded, and the failure is reported as a node source error. If every region fails, no nodes are loaded.
+If a region cannot be queried, for example because the credentials are denied access to it, that region is skipped. Nodes from the other regions are still loaded, and the failure is reported as a node source error. Each failed region is listed on its own line, starting with the region endpoint and followed by the AWS error details, including the request ID. If every region fails, no nodes are loaded.
 :::
 
 ### Integrating with Multiple AWS Accounts in a Single Project
