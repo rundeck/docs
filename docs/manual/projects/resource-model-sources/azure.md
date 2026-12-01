@@ -43,6 +43,8 @@ Mapping and filter settings
 - **Mapping Params**: Custom mapping settings. Property mapping definitions. Specify multiple mappings in the form "attributeName.selector=selector" or "attributeName.default=value", separated by ";"
 - **Resource Groups**:  Filter using a list of allowed resource groups separated by semicolons (`;`). Eg: `RG1; RG2; RG3`.
 - **Only Running Instances**: Filter for the "Running" instances. If false, all instances will be returned.
+- **Use Azure Tags**: Export Azure VM tags as Rundeck node tags. Default: `false`.
+- **Query Node Instances in Parallel**: Query virtual machines in parallel using a fixed thread pool (up to 10 threads) instead of one at a time. Can reduce refresh time for subscriptions with many VMs. Default: `false`.
 
 ### Mapping
 
