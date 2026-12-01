@@ -151,7 +151,7 @@ This job step, named **PagerDuty / Incident / Update Custom Field** in the step 
 ![PagerDuty - Update Custom Field](/assets/img/pd-update-custom-field.png)
 
 - **Incident ID**: The ID of the incident to update.
-- **Custom Fields**: The custom fields to set. Click **Add Custom Field**, enter a **Field Key**, and optionally a **Field Label** and **Description**. Then enter a value for each field you added. The **Field Key** must be the name of a custom field that is defined in PagerDuty.
+- **Custom Fields**: The custom fields to set. Click **Add Custom Field**, enter a **Field Key**, and optionally a **Field Label** (if left blank, the key is shown as the label) and a **Description** (if left blank, one is generated from the key). Then enter a value for each field you added. The **Field Key** must be the name of a custom field that is defined in PagerDuty.
 - **API Key**: The API key for the account that contains the incident. This is required. If you leave it blank, the step uses the API key from the PagerDuty plugin group, then the project settings, then the system settings. If no key is found, the step fails.
 
 If the Custom Fields list is empty, or a field has no key or no value, the step fails with a message that names the problem. If PagerDuty returns an error, the step fails and the message includes the HTTP status code. To see the request and the response that the step sends and receives, run the job with the log level set to **Debug**.
@@ -211,7 +211,7 @@ This job step is named **PagerDuty / Service / Send a Change Event** in the step
 - **Routing Key**: This is the integration key for an integration on a service. Specify the one for the service where the change event should be sent. The step uses only this key to authenticate, so no API Key is needed.
 - **Summary**: A brief text summary of the event.
 - **Source**: The unique name of the location where the Change Event occurred.
-- **Custom Fields**: Any custom fields to include in the change event. Click **Add Custom Field**, enter a **Field Key** (for example `environment`, which must be unique in the list), and optionally a **Field Label** and **Description**. Then enter a value for each field you added.
+- **Custom Fields**: Any custom fields to include in the change event. Click **Add Custom Field**, enter a **Field Key** (for example `environment`, which must be unique in the list), and optionally a **Field Label** (if left blank, the key is shown as the label) and a **Description** (if left blank, one is generated from the key). Then enter a value for each field you added.
 
 > Note: to send events to PagerDuty services hosted in different regions, you will need to add the URL in a property called: framework.pagerduty.service.url, inside the framework.properties file, located in $RDECK_BASE/etc/ .
 
