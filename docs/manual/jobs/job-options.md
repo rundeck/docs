@@ -527,6 +527,11 @@ will be loaded as the option value when one is not supplied.
 
 The path must indicate a stored `password` entry in the storage facility.
 
+If the value cannot be read from the storage facility, the error names the option and the key path, and includes the type and message of the error from the storage plugin, for example `Key Storage plugin error (SocketTimeoutException): Connect timed out`. The full error is also written to `rundeck.log`.
+
+- If the option is **required**, the job does not start.
+- If the option is **not required**, the option is left without a default value, and the job continues with a warning in the job log.
+
 ![Storage Path for Secure Option](/assets/img/jobs-options-secure-storage-path.png)
 
 ## Option Model Provider
