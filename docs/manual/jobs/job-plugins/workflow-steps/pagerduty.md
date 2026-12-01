@@ -144,6 +144,18 @@ This job step allows users to update an existing PagerDuty incident.
 - **Escalation Level**: Escalate the incident to this level in its escalation policy
 - **Assignees**: This is where to specify assignees, each separated by a comma
 
+## PagerDuty Update Custom Field
+
+This job step, named **PagerDuty / Incident / Update Custom Field** in the step list, sets custom field values on an existing PagerDuty incident.
+
+![PagerDuty - Update Custom Field](/assets/img/pd-update-custom-field.png)
+
+- **Incident ID**: The ID of the incident to update.
+- **Custom Fields**: The custom fields to set. Click **Add Custom Field**, enter a **Field Key**, and optionally a **Field Label** and **Description**. Then enter a value for each field you added. The **Field Key** must be the name of a custom field that is defined in PagerDuty.
+- **API Key**: The API key for the account that contains the incident. This is required. If you leave it blank, the step uses the API key from the PagerDuty plugin group, then the project settings, then the system settings. If no key is found, the step fails.
+
+If the Custom Fields list is empty, or a field has no key or no value, the step fails with a message that names the problem. If PagerDuty returns an error, the step fails and the message includes the HTTP status code. To see the request and the response that the step sends and receives, run the job with the log level set to **Debug**.
+
 ## PagerDuty Get Incident
 
 ![PagerDuty - Get Incident](/assets/img/pd-get.png)
