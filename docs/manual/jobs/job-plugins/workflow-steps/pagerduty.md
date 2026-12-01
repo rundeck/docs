@@ -29,10 +29,10 @@ This job step allows users to add a note to an existing PagerDuty incident.
 
 ![PagerDuty - Add Note](/assets/img/pagerduty_note.png)
 
-- **API Token**: The API token associated with the PagerDuty account. In PagerDuty go to Configuration, select API access and either create a new key or use an existing one.
-- **Email**: The email address associated with the API token (whichever user was logged in when the token was created)
+- **API Key**: The API key associated with the PagerDuty account. In PagerDuty go to Configuration, select API access and either create a new key or use an existing one.
+- **Email**: The email address associated with the API key (whichever user was logged in when the key was created). Required when using a general API key.
 - **Incident ID**: The ID of the incident to add a note to
-- **Note**: The note to add to the incident
+- **Note**: The note to add to the incident. Characters from any language, including emoji, are sent to PagerDuty as written. If the note is empty, the text `<empty message>` is added instead.
 
 ## PagerDuty Escalate Incident
 
@@ -135,19 +135,35 @@ This job step allows users to update an existing PagerDuty incident.
 
 ![PagerDuty - Incident Update](/assets/img/pagerduty_update.png)
 
-- **API Token**: The API token associated with the PagerDuty account
-- **Email**: The email address associated with the API token (whichever user was logged in when the token was created)
-- **Incident ID**: The ID of the incident to add a note to
+- **API Key**: The API key associated with the PagerDuty account
+- **Email**: The email address associated with the API key (whichever user was logged in when the key was created). Required when using a general API key.
+- **Incident ID**: The ID of the incident to update
 - **Status**: This is where to update the status (acknowledged or resolved)
 - **Resolution**: If the incident was resolved, this is where to add the resolution notes
+- **Priority**: The priority to set on the incident. Leave this blank to keep the incident's current priority.
+- **Escalation Level**: Escalate the incident to this level in its escalation policy
 - **Assignees**: This is where to specify assignees, each separated by a comma
 
 ## PagerDuty Get Incident
 
 ![PagerDuty - Get Incident](/assets/img/pd-get.png)
 
+This job step retrieves information about an incident so that later steps can use it.
+
 - **Incident ID**: The ID of the Incident to get information on.
-- **API Key**: The API key for the account that contains the incident to update.
+- **API Key**: The API key for the account that contains the incident. This is required.
+- **Include options**: Select any of the following to add that data to the incident in the response. By default none are selected.
+  - **Include first trigger log entry**: The log entry that describes how the incident was triggered.
+  - **Include acknowledgers**: The users who last acknowledged the incident.
+  - **Include agents**: The user, or the app, that triggered or last modified the incident.
+  - **Include assignees**: The users currently assigned to the incident.
+  - **Include conference bridge**: The conference bridge data attached to the incident.
+  - **Include custom fields**: The incident's custom field values.
+  - **Include escalation policies**: The full escalation policy object attached to the incident.
+  - **Include priorities**: The full priority object attached to the incident.
+  - **Include services**: The full service object attached to the incident.
+  - **Include teams**: The full team objects attached to the incident.
+  - **Include users**: The full user objects referenced by the incident.
 
 ## PagerDuty Update Escalation Policy
 
@@ -176,13 +192,14 @@ This job step allows users to specify another escalation policy or another user 
 
 ## PagerDuty Send Change Event
 
+This job step is named **PagerDuty / Service / Send a Change Event** in the step list. It records a change, such as a deployment, on a PagerDuty service's timeline so it can be correlated with incidents. It never pages anyone or creates an incident.
+
 ![PagerDuty - Send Change Event](/assets/img/pd_changevent.png)
 
-- **Routing Key**: This is the integration key for an integration on a service. Specify the one for the service where the change event should be sent.
+- **Routing Key**: This is the integration key for an integration on a service. Specify the one for the service where the change event should be sent. The step uses only this key to authenticate, so no API Key is needed.
 - **Summary**: A brief text summary of the event.
 - **Source**: The unique name of the location where the Change Event occurred.
-- **Add Custom Fields**: This is a place to enter any custom fields for the change event. Specify a field key, label and description and then assign a value to that key once rendered.
-- **API Key**: The API key for the account that contains the service to send the change event to.
+- **Custom Fields**: Any custom fields to include in the change event. Click **Add Custom Field**, enter a **Field Key** (for example `environment`, which must be unique in the list), and optionally a **Field Label** and **Description**. Then enter a value for each field you added.
 
 > Note: to send events to PagerDuty services hosted in different regions, you will need to add the URL in a property called: framework.pagerduty.service.url, inside the framework.properties file, located in $RDECK_BASE/etc/ .
 

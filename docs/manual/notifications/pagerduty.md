@@ -45,7 +45,7 @@ The example photo above is for a notification following a job completing success
 - **API Key**: The API key for the account containing the incident.
 - **Email**: A valid email address associated with the account the incident is in.
 - **Incident ID**: The ID of the incident to add the note to.
-- **Note**: The note to add to the PagerDuty incident.
+- **Note**: The note to add to the PagerDuty incident. Characters from any language, including emoji, are sent to PagerDuty as written. If the note is empty, the text `<empty message>` is added instead.
 
 _Automated Diagnostics Example Note:_
 
