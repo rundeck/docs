@@ -195,11 +195,11 @@ This job step allows users to specify another escalation policy or another user 
 ![PagerDuty - Update Escalation](/assets/img/pd-add.png)
 
 - **Escalation Policy**: This is the new escalation policy for the incident to use.
-- **Incident ID**: The ID of the incident to update the escalation policy on.
+- **Incident ID** (required): The ID of the incident to update the escalation policy on.
 - **API Key**: The API key for the account that contains the incident to update.
 - **User**: The user to assign to the incident.
-- **Message**: A message to include when notifying the new responders
-- **Requester**: The person requesting the new responders. This user must match the API key specified in key storage.
+- **Message** (required): A message to include when notifying the new responders
+- **Requester** (required): The person requesting the new responders. This user must match the API key specified in key storage.
 
 
 ## PagerDuty Send Change Event

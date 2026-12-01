@@ -113,7 +113,7 @@ Use the following steps to configure authentication for the Azure plugins for a 
 1. In the specific project, click on **Project Settings** in the lower left.
 2. Click on **Edit Configuration** then click on **Plugins**.
    ![Plugin Suite Project Settings](/assets/img/plugin-groups-project-settings.png)<br>
-3. Click on **+PluginGroup**.
+3. Click on **+ Plugin Config**.
 4. Select **Azure** from the list.
 5. Click **Select** next to the **Azure API Key** field.
 6. Click **+ Add or Upload a Keys**
