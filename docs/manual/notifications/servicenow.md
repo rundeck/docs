@@ -37,7 +37,7 @@ These inputs are optional and if left empty the default value of Service now it'
 - priority: A number representing the priority of the incident (calculated from urgency and impact)
 - Assignment Group: Assignment Group. If not set, no value will be sent
 - Description: Description to be used
-- Custom Fields: Any additional data to send in the payload. Click **Add Custom Field**, enter a **Field Key** (for example `environment`, which must be unique in the list), and optionally a **Field Label** and **Description**. Then enter a value for each field you added.
+- Custom Fields: Any additional data to send in the payload. Click **Add Custom Field**, enter a **Field Key** (for example `environment`, which must be unique in the list), and optionally a **Field Label** (if left blank, the key is shown as the label) and a **Description** (if left blank, one is generated from the key). Then enter a value for each field you added.
 
 ## ServiceNow / Change / Create
 

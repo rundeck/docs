@@ -115,7 +115,7 @@ Rundeck workflow step that creates an incident
 - **Description (Optional)**
 : Full description of the incident
 - **Custom Fields**
-: Any additional data to send in the payload, shown under the **Custom Fields** heading. Click **Add Custom Field**, enter a **Field Key** (for example `environment`, which must be unique in the list), and optionally a **Field Label** and **Description**. Then enter a value for each field you added.
+: Any additional data to send in the payload, shown under the **Custom Fields** heading. Click **Add Custom Field**, enter a **Field Key** (for example `environment`, which must be unique in the list), and optionally a **Field Label** (if left blank, the key is shown as the label) and a **Description** (if left blank, one is generated from the key). Then enter a value for each field you added.
 
 ### Adding dynamic list data
 
@@ -157,7 +157,7 @@ Rundeck workflow step that edits an incident
 - **Assignment Group (Optional)**
 : list assigned groups. To populate the list dynamically, credentials need to be passed at the project level (see settings below)
 - **Custom Fields**
-: Any additional data to send in the payload, shown under the **Custom Fields** heading. Click **Add Custom Field**, enter a **Field Key** (for example `environment`, which must be unique in the list), and optionally a **Field Label** and **Description**. Then enter a value for each field you added.
+: Any additional data to send in the payload, shown under the **Custom Fields** heading. Click **Add Custom Field**, enter a **Field Key** (for example `environment`, which must be unique in the list), and optionally a **Field Label** (if left blank, the key is shown as the label) and a **Description** (if left blank, one is generated from the key). Then enter a value for each field you added.
 
 ### Adding dynamic list data
 
