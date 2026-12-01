@@ -67,6 +67,7 @@ When a Node Source fails to load, the messages in `rundeck.log` name the Node So
 project=Foo source #3 (aws-ec2)
 ```
 
+- For a `file` Node Source, the error also ends with the path of the file, as in `Cannot get nodes from [project=MyProject source #2 (file)]: <error> (source: file=/path/to/nodes.yaml)`. For a `url` Node Source, the logged description shows only the protocol, host, port and path, and leaves out any user name, password or query string.
 - If a Node Source fails and a copy of its nodes is cached, Rundeck keeps using the cached nodes and writes a warning like `Loading nodes from project=Foo source #3 (aws-ec2) failed after 2140 ms, using 48 cached nodes: <error>`. This applies to all Node Source types except `file` and `directory`.
 - If a Node Source reports several errors, for example one for each failed region of an AWS EC2 Node Source, they are shown one on each line on the **Edit Nodes** page, and in the `errors` value of the [Node Source API](/api/index.md#list-resource-model-sources-for-a-project).
 
