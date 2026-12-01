@@ -32,7 +32,7 @@ The plugin contains all of the required dependencies.
 :::
 
 1. Navigate to **Project Settings** -> **Edit Nodes** and select the **Sources** tab.
-1. Click on **Add a new Node Source** and select **AWS EC2 Resources**.
+1. Click on **Add a new Node Source** and select **AWS / EC2 / Resource Model**. (In the Community plugin, this node source is named **AWS EC2 Resources**.)
 1. Provide credentials either via AWS user **or** AWS role. Do not specify both.
 1. To specify the region (or multiple regions) to integrate with, fill in the **Endpoint** field with the associated regional endpoint. All endpoints are of the syntax **`https://ec2.aws-region.amazonaws.com`**.
 For example, the **us-west-1** endpoint is **`https://ec2.us-west-1.amazonaws.com`**. See below for defining multiple regions.
@@ -98,7 +98,10 @@ This would remove the "stopping" tag selector, and add a new "ami_id" selector.
 * **Mapping File**: Filepath to a mapping property-mapping file.<br><br>
 * **Use Default Mapping**: Start with default mapping definition. (Defaults will automatically be used if no others are defined).<br><br>
 * **Max API Results**: Limit the number of instances retrieved per API call.<br><br>
-* **Query Node Instances in Parallel**: Query all regions in parallel, using one thread per region, instead of one region at a time. Applies only when **Endpoint** is `ALL_REGIONS` or a comma-separated list of endpoints. Default: `false`.<br>
+* **Query Node Instances in Parallel**: Query all regions in parallel, using one thread per region, instead of one region at a time. Applies only when **Endpoint** is `ALL_REGIONS` or a comma-separated list of endpoints. Default: `false`.<br><br>
+* **Disable**: Skip this node source when loading nodes for the project. No AWS API calls are made and the source adds no nodes. Use this to turn off a broken or unwanted node source without deleting its configuration. Clear the checkbox to start loading nodes from it again. Default: `false`. This option is available in Runbook Automation.<br>
+
+![Disable option on the AWS / EC2 / Resource Model node source](/assets/img/aws-ec2-node-source-disable.png)
 
 ### Connecting to EC2's for Commands and Scripts
 In order to execute commands or scripts on EC2's, a **Node Executor** must be specified - either for the full Node Source or for a subset of EC2's within the Node Source.
@@ -128,7 +131,7 @@ For the full list of endpoints, see [Amazon EC2 Regions and Endpoints](https://d
 
 ### Integrating with Multiple AWS Accounts in a Single Project
 It is possible to retrieve nodes from multiple AWS accounts in a single Rundeck project.
-After configuring the **AWS EC2 Resources** node source with credentials for a given AWS Account, simply click on **Add a new Node Source** and select the **AWS EC2 Resources** option _again_ - this time configuring it with credentials for your other AWS Account.
+After configuring the **AWS / EC2 / Resource Model** node source (**AWS EC2 Resources** in the Community plugin) with credentials for a given AWS Account, simply click on **Add a new Node Source** and select the same option _again_ - this time configuring it with credentials for your other AWS Account.
 There is no limit to the number of AWS Accounts that you can integrate with in a given Rundeck project (or across multiple projects).
 
 ### Advanced Mapping Configuration
