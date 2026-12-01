@@ -99,7 +99,7 @@ This would remove the "stopping" tag selector, and add a new "ami_id" selector.
 * **Use Default Mapping**: Start with default mapping definition. (Defaults will automatically be used if no others are defined).<br><br>
 * **Max API Results**: Limit the number of instances retrieved per API call.<br><br>
 * **Query Node Instances in Parallel**: Query all regions in parallel, using one thread per region, instead of one region at a time. Applies only when **Endpoint** is `ALL_REGIONS` or a comma-separated list of endpoints. Default: `false`.<br><br>
-* **Disable**: Skip this node source when loading nodes for the project. No AWS API calls are made and the source adds no nodes. Use this to turn off a broken or unwanted node source without deleting its configuration. Clear the checkbox to start loading nodes from it again. Default: `false`. This option is available in Runbook Automation.<br>
+* **Disable**: Skip this node source when loading nodes for the project. No AWS API calls are made and the source adds no nodes. Use this to turn off a broken or unwanted node source without deleting its configuration. A disabled node source is shown greyed out in the node sources list. Clear the checkbox to start loading nodes from it again. Default: `false`. This option is available in Runbook Automation.<br>
 
 ![Disable option on the AWS / EC2 / Resource Model node source](/assets/img/aws-ec2-node-source-disable.png)
 
