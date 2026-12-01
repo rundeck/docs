@@ -51,7 +51,7 @@ This job step allows users to capture a snapshot of a Virtual Machine hosted by 
 - **Overwrite existing snapshot?**
 : Will overwrite the existing snapshot if one already exists.
 
-- **Async**
+- **Capture asynchronously?**
 : Should be set to true if the snapshot should be captured asynchronously.
 
 ## Azure / VM / Managed Disk Capture Snapshot

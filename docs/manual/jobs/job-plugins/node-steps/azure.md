@@ -41,7 +41,7 @@ It is important to configure the azure resource model plugin before using these 
 
 ![Azure VM Delete step configuration](/assets/img/azure-vm-delete.png)
 
-- **Async**
+- **Delete asynchronously?**
 : Should be set to true if the VM should be deleted asynchronously.
 
 :::danger
@@ -52,24 +52,24 @@ It is important to configure the azure resource model plugin before using these 
 
 ![Azure VM Start step configuration](/assets/img/azure-vm-start.png)
 
-- **Async**
+- **Start asynchronously?**
 : Should be set to true if the vm should be started asynchronously.
 
 ### Azure / VM / Stop
 
 ![Azure VM Stop step configuration](/assets/img/azure-vm-stop.png)
 
-- **Async**
+- **Stop asynchronously?**
 : Should be set to true if the vm should be stopped asynchronously.
 
-- **Deallocate**
-: If enabled, deallocates the VM after it is stopped, releasing its Azure compute resources to save costs. Enabling this option forces the stop to run synchronously, overriding the **Async** setting.
+- **Deallocate?**
+: If enabled, deallocates the VM after it is stopped, releasing its Azure compute resources to save costs. Enabling this option forces the stop to run synchronously, overriding the **Stop asynchronously?** setting.
 
 ### Azure / VM / Restart
 
 ![Azure VM Restart step configuration](/assets/img/azure-vm-restart.png)
 
-- **Async**
+- **Restart asynchronously?**
 : Should be set to true if the VM should be restarted asynchronously.
 
 ### Azure / VM / Managed Disk Capture Snapshot

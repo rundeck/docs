@@ -140,7 +140,7 @@ This job step allows users to update an existing PagerDuty incident.
 - **Incident ID**: The ID of the incident to update
 - **Status**: This is where to update the status (acknowledged or resolved)
 - **Resolution**: If the incident was resolved, this is where to add the resolution notes
-- **Priority**: The priority to set on the incident. Leave this blank to keep the incident's current priority.
+- **Priority**: The priority to set on the incident, from **P1** to **P5**. Leave this set to **--None Selected--** to keep the incident's current priority.
 - **Escalation Level**: Escalate the incident to this level in its escalation policy
 - **Assignees**: This is where to specify assignees, each separated by a comma
 

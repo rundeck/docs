@@ -31,7 +31,7 @@ Copy the plugin file _rundeck-ec2-nodes-plugin-X.Y.jar_ into your `$RDECK_BASE/l
 The plugin contains all of the required dependencies.
 :::
 
-1. Navigate to **Project Settings** -> **Edit Nodes** and select the **Sources** tab.
+1. Navigate to **Project Settings** -> **Edit Nodes** and select the **Nodes** tab.
 1. Click on **Add a new Node Source** and select **AWS / EC2 / Resource Model**. (In the Community plugin, this node source is named **AWS EC2 Resources**.)
 1. Provide credentials either via AWS user **or** AWS role. Do not specify both.
 1. To specify the region (or multiple regions) to integrate with, fill in the **Endpoint** field with the associated regional endpoint. All endpoints are of the syntax **`https://ec2.aws-region.amazonaws.com`**.
