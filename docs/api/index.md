@@ -4410,6 +4410,7 @@ The timestamp format is ISO8601: `yyyy-MM-dd'T'HH:mm:ss'Z'`
 * `NODE_PARTIAL_SUCCEEDED` - Partial success for some nodes\*
 * `NODE_MIXED` - Mixed states among nodes\*
 * `NOT_STARTED` - After waiting the execution did not start\*
+* `SKIPPED` - The step was skipped because a conditional step's conditions were not met\*
 
 \* these states only apply to steps/nodes and do not apply to the overall execution or workflow.
 
