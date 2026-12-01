@@ -61,7 +61,7 @@ Use the following steps to configure authentication for the ServiceNow plugins f
 1. In the specific project, click on **Project Settings** in the lower left.
 2. Click on **Edit Configuration** then click on **Plugins**.
    ![Plugin Suite Project Settings](/assets/img/plugin-groups-project-settings.png)<br>
-3. Click on **+PluginGroup**.
+3. Click on **+ Plugin Config**.
 4. Select **ServiceNow** from the list.
 5. Add your ServiceNow instance URL to the **Server URL** field.
 6. Place an active ServiceNow username into the **User name** field. This user must have sufficient permissions to perform the actions that will be automated by Runbook Automation.
