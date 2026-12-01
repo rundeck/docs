@@ -825,18 +825,26 @@ Supported query parameters:
 
 For example, if the URL for the Job is:
 
-    http://rundeck:4440/project/MyProject/job/show/ab698597-9753-4e98-bdab-90ebf395b0d0
+```text
+http://rundeck:4440/project/MyProject/job/show/ab698597-9753-4e98-bdab-90ebf395b0d0
+```
 
 Then you can pre-fill the values for `myopt1` and `myotheropt` by appending this to the URL:
 
-    ?opt.myopt1=some+value&opt.myotheropt=another+value
+```text
+?opt.myopt1=some+value&opt.myotheropt=another+value
+```
 
 The result would be:
 
-    http://rundeck:4440/project/MyProject/job/show/ab698597-9753-4e98-bdab-90ebf395b0d0?opt.myopt1=some+value&opt.myotheropt=another+value
+```text
+http://rundeck:4440/project/MyProject/job/show/ab698597-9753-4e98-bdab-90ebf395b0d0?opt.myopt1=some+value&opt.myotheropt=another+value
+```
 
 To also pre-populate the node filter, combine `nodeFilter` with option parameters:
 
-    http://rundeck:4440/project/MyProject/job/show/ab698597-9753-4e98-bdab-90ebf395b0d0?opt.myopt1=some+value&nodeFilter=name%3A+web-server-01
+```text
+http://rundeck:4440/project/MyProject/job/show/ab698597-9753-4e98-bdab-90ebf395b0d0?opt.myopt1=some+value&nodeFilter=name%3A+web-server-01
+```
 
 Note: be sure to properly URL-encode all parameter values. This applies to option values, option names, and `nodeFilter` expressions — filter syntax characters such as spaces and `:` must be encoded (e.g., `name: web-01` becomes `name%3A+web-01`).

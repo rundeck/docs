@@ -70,6 +70,10 @@ Use the following steps to configure authentication for the ServiceNow plugins f
 9. Click **Save** for the Project Settings:
    ![Saving Plugin suite settings](/assets/img/servicenow-save-plugin-suite-project.png)<br>
 
+::: tip
+The **Save** button for the Project Settings is hidden while the plugin configuration form is open. Click **Save** or **Cancel** for the plugin configuration first, and the Project Settings **Save** button appears again.
+:::
+
 ### System Level Configuration
 
 Use the following steps to configure authentication for the ServiceNow plugins for the whole Runbook Automation system.

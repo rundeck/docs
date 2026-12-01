@@ -333,11 +333,13 @@ api_key(
 ```
 
 **Available scopes:**
-- `Instance` (default) - Job-level configuration
+- `Instance` - Job-level configuration
 - `Project` - Project properties
 - `Framework` - Framework properties
 - `ProjectOnly` - Only project (no framework)
 - `InstanceOnly` - Only instance (no project/framework)
+
+The default when `scope` is omitted depends on the plugin service type. See [Default Scope When `scope` Is Omitted](/developer/plugin-properties.md#default-scope-when-scope-is-omitted).
 
 See [Property Scopes](/developer/plugin-properties.md#property-scopes) for complete documentation.
 
