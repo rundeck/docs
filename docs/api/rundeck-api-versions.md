@@ -35,6 +35,15 @@ Changes introduced by API Version number:
 API versions below `{{$apiDepVersion}}` are *deprecated*.  Clients using earlier versions should upgrade to use `{{$apiDepVersion}}` as the minimum version before release `{{ $apiDepRelease }}` to avoid errors.
 :::
 
+### Version 61
+
+:::tip Availability
+API v61 is available in Runbook Automation SaaS and will be included in self-hosted Runbook Automation and Rundeck starting in version 6.4.0.
+:::
+
+* New Endpoints:
+  * [`POST /api/61/project/[PROJECT]/jobs/group/move`][POST /api/V/project/\[PROJECT\]/jobs/group/move] - Bulk Move Jobs to a Group (Commercial)
+
 ### Version 60
 
 * Endpoints promoted out of incubating status. These endpoints no longer contain `incubating/` in the endpoint URL, and now require API version 60 minimum.
