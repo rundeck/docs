@@ -5520,7 +5520,7 @@ See [Listing Resources](#listing-resources).
 **Response:**
 
 The response contains a set of `source` objects, each describes the `index`, the `type`, and details about the `resources`. If the
-source had any error, that is included as `errors`.
+source had any error, that is included as `errors`. If a source has more than one error, for example one for each failed region of an AWS EC2 node source, the `errors` string has one error on each line, separated by newlines.
 
 Resources data includes any `description` provided by the source, whether it is `empty`, and
 whether it is `writeable`.  The `href` indicates the URL for [Listing and Updating the resources for the source][/api/V/project/\[PROJECT\]/source/\[INDEX\]/resources].
@@ -5559,7 +5559,7 @@ whether it is `writeable`.  The `href` indicates the URL for [Listing and Updati
 
 **Response:**
 
-A single `source` for the given index, as described in [List Resource Model Sources For a Project][/api/V/project/\[PROJECT\]/sources].
+A single `source` for the given index, as described in [List Resource Model Sources For a Project][/api/V/project/\[PROJECT\]/sources]. Multiple errors in `errors` are separated by newlines.
 
 #### List Resources of a Resource Model Source
 

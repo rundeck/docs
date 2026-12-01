@@ -59,6 +59,26 @@ A higher value increases the number of simultaneous requests made to the systems
 Node Sources then run on separate threads, so Node Source plugins that are not thread-safe, or that rely on state bound to the calling thread, may misbehave. Test a project with a few Node Sources before raising the value.
 :::
 
+## Troubleshooting Node Source loading
+
+When a Node Source fails to load, the messages in `rundeck.log` name the Node Source with its project, its position in the project's list of Node Sources, and its type. For example:
+
+```
+project=Foo source #3 (aws-ec2)
+```
+
+- If a Node Source fails and a copy of its nodes is cached, Rundeck keeps using the cached nodes and writes a warning like `Loading nodes from project=Foo source #3 (aws-ec2) failed after 2140 ms, using 48 cached nodes: <error>`. This applies to all Node Source types except `file` and `directory`.
+- If a Node Source reports several errors, for example one for each failed region of an AWS EC2 Node Source, they are shown one on each line on the **Edit Nodes** page, and in the `errors` value of the [Node Source API](/api/index.md#list-resource-model-sources-for-a-project).
+
+To also see when each Node Source starts and finishes loading, set the log level for `com.dtolabs.rundeck.core.common.ProjectNodeSupport` to `debug` in `log4j2.properties`:
+
+```properties
+logger.nodesource.name = com.dtolabs.rundeck.core.common.ProjectNodeSupport
+logger.nodesource.level = debug
+```
+
+The log then has a line before each Node Source loads, such as `Loading nodes from project=Foo source #3 (aws-ec2)`, and a line after it, such as `Loaded 48 nodes from project=Foo source #3 (aws-ec2) in 2140 ms`. These lines are written when the nodes of a project are reloaded. They are not written when Rundeck returns nodes that are already in its cache. They work with both serial and [parallel](#loading-node-sources-in-parallel) loading.
+
 ## Node Source Data Formats
 Rundeck makes use of common data formats ([XML](/manual/document-format-reference/resource-v13.md), [JSON](/manual/document-format-reference/resource-json-v10.md) & [YAML](/manual/document-format-reference/resource-yaml-v13.md)). Though third-party software may produce these formats natively, it is typical to have to massage the output of one system into the appropriate format to be consumed by Rundeck. Since URLs and HTTP are a lowest-common-denominator for communication, Rundeck only requires that the data Providers make this data available as a file at a URL or on the local disk.<br>
 
