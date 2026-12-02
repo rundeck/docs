@@ -84,7 +84,7 @@ The properties are the same as in the Workflow Step. Use node attributes so that
 : Optional. Credentials, as described in [Getting Started](#getting-started).
 
 - **Snapshot Name**
-: Name of the snapshot. Use a unique name for each node. Example: `${node.nodename}-snapshot`
+: Name of the snapshot. Use a unique name for each node. Example: `${node.name}-snapshot`
 
 - **DISK ID**
 : Disk ID of the VM's OS disk. The [Azure Resource Model](/manual/projects/resource-model-sources/azure.md) does not set a disk ID attribute. Unless this field references a custom node attribute, such as `${node.diskId}`, every node snapshots the same disk.
