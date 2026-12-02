@@ -147,7 +147,7 @@ Now that the IAM Role is attached to the EC2, use the following steps to define 
 **Project Level**
 1. In the specific project, click on **Project Settings** in the lower left.
 2. Click on **Edit Configuration** then click on **Plugins**.
-3. Click on **+PluginGroup**.
+3. Click on **+ Plugin Config**.
 4. Select **AWS** from the list:
 ![AWS Select PluginGroup Project Level](/assets/img/aws-select-plugingroup-project-level.png)
 5. (Optional) Select the default **Region** to be used for all plugins within this project.
@@ -189,7 +189,7 @@ Now that the IAM Role is attached to the ECS Task, use the following steps to de
 **Project Level**
 1. In the specific project, click on **Project Settings** in the lower left.
 2. Click on **Edit Configuration** then click on **Plugins**.
-3. Click on **+PluginGroup**.
+3. Click on **+ Plugin Config**.
 4. Select **AWS** from the list:
    ![AWS Select PluginGroup Project Level](/assets/img/aws-select-plugingroup-project-level.png)
 5. (Optional) Select the default **Region** to be used for all plugins within this project.
@@ -219,7 +219,7 @@ Now that the AWS Secret Key has been added to Key Storage, use the following ste
 **Project Level**
 1. In the specific project, click on **Project Settings** in the lower left.
 2. Click on **Edit Configuration** then click on **Plugins**.
-3. Click on **+PluginGroup**.
+3. Click on **+ Plugin Config**.
 4. Select **AWS** from the list:
    ![AWS Select PluginGroup Project Level](/assets/img/aws-select-plugingroup-project-level.png)
 5. Click the **Select** button next to **Key Storage Password** and find the AWS Secret that was saved in step 2 above.

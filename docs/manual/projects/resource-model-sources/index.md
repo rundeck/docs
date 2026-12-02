@@ -33,6 +33,53 @@ direct access to these endpoints, then an Enterprise Runner is the recommended m
 If a Node Source is selected that is not in the list above, the following error will appear after the node source tries to gather resources: `Reason: The datadog-resource-model plugin was not found on Runner ID = US-WEST-1-QA. You may need to upgrade your Runner or select a different Runner.` In a future version the Node Source configuration will dynamically know which runners support which Node Source plugins.
 :::
 
+## Loading Node Sources in parallel
+
+By default the Node Sources of a project are queried one at a time. For a project with many Node Sources this can make each reload slow.
+
+Set **Load Threads** to query several Node Sources at the same time. To find it, go to **Project Settings** -> **Edit Nodes**, select the **Configuration** tab, and look under **Node Sources**.
+
+![Load Threads setting in the Node Sources configuration](/assets/img/node-sources-load-threads.png)
+
+Parallel loading is opt-in. You can also set it with the project property behind **Load Threads**. This example turns it on with 10 threads:
+
+```properties
+project.resources.loadThreads=10
+```
+
+- The default is `1`, which queries Node Sources one at a time. Leave the property unset to keep that behavior. Values of `1` or less, or values that are not a number, query them one at a time.
+- Nodes from the Node Sources are always merged in the order the Node Sources are defined, so the resulting node set is the same as with a serial load.
+- Each Node Source that fails is reported separately, and does not prevent the others from loading.
+- A new Node Source query starts only after the earliest outstanding Node Source finishes, so one slow Node Source can leave the other threads idle and reduce the speedup.
+- At most 20 Node Sources are queried in parallel at once in each project. Values above `20` have no further effect. Each project has its own threads, so several projects loading at the same time can make more concurrent requests in total.
+
+:::warning Concurrent requests
+A higher value increases the number of simultaneous requests made to the systems behind your Node Sources, such as cloud provider APIs, which may throttle or reject them. Increase the value gradually.
+
+Node Sources then run on separate threads, so Node Source plugins that are not thread-safe, or that rely on state bound to the calling thread, may misbehave. Test a project with a few Node Sources before raising the value.
+:::
+
+## Troubleshooting Node Source loading
+
+When a Node Source fails to load, the messages in `rundeck.log` name the Node Source with its project, its position in the project's list of Node Sources, and its type. For example:
+
+```
+project=Foo source #3 (aws-ec2)
+```
+
+- For a `file` Node Source, the error also ends with the path of the file, as in `Cannot get nodes from [project=MyProject source #2 (file)]: <error> (source: file=/path/to/nodes.yaml)`. For a `url` Node Source, the logged description shows only the protocol, host, port and path, and leaves out any user name, password or query string.
+- If a Node Source fails and a copy of its nodes is cached, Rundeck keeps using the cached nodes and writes a warning like `Loading nodes from project=Foo source #3 (aws-ec2) failed after 2140 ms, using 48 cached nodes: <error>`. This applies to all Node Source types except `file` and `directory`.
+- If a Node Source reports several errors, for example one for each failed region of an AWS EC2 Node Source, they are shown one on each line on the **Edit Nodes** page, and in the `errors` value of the [Node Source API](/api/index.md#list-resource-model-sources-for-a-project).
+
+To also see when each Node Source starts and finishes loading, set the log level for `com.dtolabs.rundeck.core.common.ProjectNodeSupport` to `debug` in `log4j2.properties`:
+
+```properties
+logger.nodesource.name = com.dtolabs.rundeck.core.common.ProjectNodeSupport
+logger.nodesource.level = debug
+```
+
+The log then has a line before each Node Source loads, such as `Loading nodes from project=Foo source #3 (aws-ec2)`, and a line after it, such as `Loaded 48 nodes from project=Foo source #3 (aws-ec2) in 2140 ms`. These lines are written when the nodes of a project are reloaded. They are not written when Rundeck returns nodes that are already in its cache. They work with both serial and [parallel](#loading-node-sources-in-parallel) loading.
+
 ## Node Source Data Formats
 Rundeck makes use of common data formats ([XML](/manual/document-format-reference/resource-v13.md), [JSON](/manual/document-format-reference/resource-json-v10.md) & [YAML](/manual/document-format-reference/resource-yaml-v13.md)). Though third-party software may produce these formats natively, it is typical to have to massage the output of one system into the appropriate format to be consumed by Rundeck. Since URLs and HTTP are a lowest-common-denominator for communication, Rundeck only requires that the data Providers make this data available as a file at a URL or on the local disk.<br>
 

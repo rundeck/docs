@@ -1121,6 +1121,8 @@ Enabled: true/false (default true).
 First Load Asynch: true/false
 : `rundeck.nodeService.nodeCache.firstLoadAsynch=false` The default for whether the first load of a project's nodes should be performed synchronously or not. If set to `true`, and the [Project Nodes > Synchronous First Load](/manual/projects/project-create.md#project-nodes) value is unset, then the initial load of a Project's nodes when the cache is empty will be done in the background asynchronously. Otherwise the initial load is done synchronously, possibly causing a delay at Rundeck startup or Job execution startup. A Project level configuration value will override this default.
 
+For projects with many Node Sources, see [Loading Node Sources in parallel](/manual/projects/resource-model-sources/index.md#loading-node-sources-in-parallel).
+
 ### Project Deletion
 
 Deferred project deletion: true/false (default true).

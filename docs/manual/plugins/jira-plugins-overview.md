@@ -55,7 +55,7 @@ Use the following steps to configure authentication for the Jira plugins for a s
 1. In the specific project, click on **Project Settings** in the lower left.
 2. Click on **Edit Configuration** then click on **Plugins**.
    ![Plugin Suite Project Settings](/assets/img/plugin-groups-project-settings.png)<br>
-3. Click on **+PluginGroup**.
+3. Click on **+ Plugin Config**.
 4. Select **Jira** from the list.
 5. Add your Jira instance URL to the **Server URL** field. For example, `https://acme-company.atlassian.net`
 6. Place an active Jira username into the **Login** field. This user must have sufficient permissions to perform the actions that will be automated by Runbook Automation.
