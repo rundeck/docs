@@ -29,7 +29,7 @@ The sections below show each step as it appears in the job editor. To add a step
 
 Triggers, acknowledges, or resolves an alert using the PagerDuty Events API v2.
 
-![](/assets/img/pagerduty-send-event.png)
+![PagerDuty / Event / Send](/assets/img/pagerduty-send-event.png)
 
 - **Dedupe Key**: Applies all events with a matching dedupe key to the same open alert.
 - **Integration Key**: The service integration key (v2) for the service that receives the event. Click **Select...** to choose a key from Key Storage.
@@ -52,7 +52,7 @@ framework.pagerduty.service.url = https://events.eu.pagerduty.com
 
 Adds responders, either users or an escalation policy, to an incident.
 
-![](/assets/img/pd-add.png)
+![PagerDuty / Incident / Add Responders](/assets/img/pd-add.png)
 
 - **Requester** (required): The requester for the update. It must be the same user as the API key.
 - **Incident ID** (required): The ID of the incident to add responders to.
@@ -65,7 +65,7 @@ Adds responders, either users or an escalation policy, to an incident.
 
 Escalates an incident to a given level of its escalation policy.
 
-![](/assets/img/pagerduty-escalate-incident.png)
+![PagerDuty / Incident / Escalate](/assets/img/pagerduty-escalate-incident.png)
 
 - **API Key**: The PagerDuty general access or user API key. Click **Select...** to choose a key from Key Storage.
 - **Email**: A valid PagerDuty user email address. Required when you use a general API key.
@@ -76,7 +76,7 @@ Escalates an incident to a given level of its escalation policy.
 
 Retrieves information about an incident so that later steps can use it.
 
-![](/assets/img/pd-get.png)
+![PagerDuty / Incident / Get](/assets/img/pd-get.png)
 
 - **Incident ID**: The ID of the incident to get.
 - **API Key** (required): The API key for the account that contains the incident.
@@ -97,7 +97,7 @@ Retrieves information about an incident so that later steps can use it.
 
 Adds a note to an existing incident.
 
-![](/assets/img/pagerduty_note.png)
+![PagerDuty / Incident / Note](/assets/img/pagerduty_note.png)
 
 - **API Key**: The PagerDuty general access or user API key. Click **Select...** to choose a key from Key Storage.
 - **Email**: A valid PagerDuty user email address. Required when you use a general API key.
@@ -108,7 +108,7 @@ Adds a note to an existing incident.
 
 Runs a response play on an incident.
 
-![](/assets/img/pagerduty-run-response-play.png)
+![PagerDuty / Incident / Run Response Play](/assets/img/pagerduty-run-response-play.png)
 
 - **API Key**: The PagerDuty general access or user API key. Click **Select...** to choose a key from Key Storage.
 - **Email**: A valid PagerDuty user email address. Required when you use a general API key.
@@ -119,7 +119,7 @@ Runs a response play on an incident.
 
 Starts an incident workflow on an incident.
 
-![](/assets/img/pagerduty-start-incident-workflow.png)
+![PagerDuty / Incident / Start Incident Workflow Instance](/assets/img/pagerduty-start-incident-workflow.png)
 
 - **API Key**: The PagerDuty general access or user API key. Click **Select...** to choose a key from Key Storage.
 - **Incident Workflow ID**: The ID of the incident workflow to start.
@@ -129,7 +129,7 @@ Starts an incident workflow on an incident.
 
 Acknowledges, resolves, escalates, or reassigns an existing incident.
 
-![](/assets/img/pagerduty_update.png)
+![PagerDuty / Incident / Update](/assets/img/pagerduty_update.png)
 
 - **API Key**: The PagerDuty general access or user API key. Click **Select...** to choose a key from Key Storage.
 - **Email**: A valid PagerDuty user email address. Required when you use a general API key.
@@ -144,7 +144,7 @@ Acknowledges, resolves, escalates, or reassigns an existing incident.
 
 Sets custom field values on an existing incident.
 
-![](/assets/img/pd-update-custom-field.png)
+![PagerDuty / Incident / Update Custom Field](/assets/img/pd-update-custom-field.png)
 
 - **Incident ID**: The ID of the incident to update.
 - **Custom Fields**: The custom fields to set. Click **Add Custom Field**, enter a **Field Key**, and optionally a **Field Label** (if left blank, the key is shown as the label) and a **Description** (if left blank, one is generated from the key). Then enter a value for each field you added. The **Field Key** must be the name of a custom field that is defined in PagerDuty.
@@ -156,7 +156,7 @@ If the Custom Fields list is empty, or a field has no key or no value, the step 
 
 Changes the escalation policy on an incident.
 
-![](/assets/img/pd-update-escalation.png)
+![PagerDuty / Incident / Update Escalation Policy](/assets/img/pd-update-escalation.png)
 
 - **Requester**: The email address of the requester for the update. It must be the same user as the API key. Set it on the job or in the PagerDuty plugin group.
 - **Incident ID**: The ID of the incident to update.
@@ -167,7 +167,7 @@ Changes the escalation policy on an incident.
 
 Records a change, such as a deployment, on a PagerDuty service's timeline so it can be correlated with incidents. It never pages anyone or creates an incident.
 
-![](/assets/img/pd_changevent.png)
+![PagerDuty / Service / Send a Change Event](/assets/img/pd_changevent.png)
 
 - **Routing Key**: The integration key for an integration on the service where the change event should be sent. The step uses only this key to authenticate, so no API Key is needed.
 - **Summary**: A brief text summary of the event.
@@ -184,7 +184,7 @@ framework.pagerduty.service.url = https://events.eu.pagerduty.com
 
 Creates a new status update on an existing incident.
 
-![](/assets/img/pagerduty_status.png)
+![PagerDuty / Status / Update](/assets/img/pagerduty_status.png)
 
 - **API Key**: The PagerDuty general access or user API key. Click **Select...** to choose a key from Key Storage.
 - **Email**: A valid PagerDuty user email address. Required when you use a general API key.
@@ -195,7 +195,7 @@ Creates a new status update on an existing incident.
 
 Creates a PagerDuty user.
 
-![](/assets/img/pagerduty-user-create.png)
+![PagerDuty / User / Create](/assets/img/pagerduty-user-create.png)
 
 - **Email**: The user's email address.
 - **Name**: The name of the user.
@@ -209,7 +209,7 @@ Creates a PagerDuty user.
 
 Deletes a PagerDuty user.
 
-![](/assets/img/pagerduty-user-delete.png)
+![PagerDuty / User / Delete](/assets/img/pagerduty-user-delete.png)
 
 - **User ID**: The unique ID of the user to delete. This is not the login name or email address.
 - **API Key** (required): The API key for an account that has rights to delete users. It can also be set using Config Management.
@@ -218,7 +218,7 @@ Deletes a PagerDuty user.
 
 Retrieves a PagerDuty user.
 
-![](/assets/img/pagerduty-user-get.png)
+![PagerDuty / User / Get](/assets/img/pagerduty-user-get.png)
 
 - **User ID**: The ID of the user to get. This is not the login name or email address.
 - **API Key** (required): The API key for an account that has rights to read users. It can also be set using Config Management.
@@ -227,7 +227,7 @@ Retrieves a PagerDuty user.
 
 Updates a PagerDuty user.
 
-![](/assets/img/pagerduty-user-update.png)
+![PagerDuty / User / Update](/assets/img/pagerduty-user-update.png)
 
 - **user ID**: The ID of the user to update.
 - **Email**: The user's email address.
@@ -246,7 +246,7 @@ The user ID is not the user's email address or login name. You can find it in th
 
 Returns a list of PagerDuty users.
 
-![](/assets/img/pagerduty-users-list.png)
+![PagerDuty / Users / List](/assets/img/pagerduty-users-list.png)
 
 - **Team ids**: An array of team IDs, for example `KSDJ56,SKDJ56,AKSJF67`. Only results related to these teams are returned. The account must have the teams ability to use this parameter.
 - **Filter**: A unique query to find a list of users, for example an email address. In the editor this field is labeled "Filters the result, showing only the tags whose labels match the query."
