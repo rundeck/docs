@@ -25,6 +25,8 @@ In both cases, `keys/pd/api` represent the path in Key Storage where the PagerDu
 
 The sections below show each step as it appears in the job editor. To add a step, open the **Workflow** tab of a job, click **Add a step**, and choose it from the **Workflow Steps** list. Each section below is named after the step as it appears in that list.
 
+<div class="hide-figcaption">
+
 ## PagerDuty / Event / Send
 
 Triggers, acknowledges, or resolves an alert using the PagerDuty Events API v2.
@@ -251,3 +253,5 @@ Returns a list of PagerDuty users.
 - **Team ids**: An array of team IDs, for example `KSDJ56,SKDJ56,AKSJF67`. Only results related to these teams are returned. The account must have the teams ability to use this parameter.
 - **Filter**: A unique query to find a list of users, for example an email address. In the editor this field is labeled "Filters the result, showing only the tags whose labels match the query."
 - **API Key** (required): The API key for the account that contains the users. It can also be set using Config Management.
+
+</div>
