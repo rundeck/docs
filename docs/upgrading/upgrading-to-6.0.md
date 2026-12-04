@@ -70,7 +70,12 @@ Log filters that read only NORMAL lines no longer see data written to stderr. [K
 
 This applies to script steps that run on the server node (no node filter, or a step that targets `localhost`). Python `logging` writes to stderr by default, so those lines are affected. A non-zero exit code still fails the step. Remote execution, such as SSH, is not part of this change.
 
-**Workaround:** Print the data lines to stdout.
+**Ways to capture the line:**
+
+- Print the data lines to stdout. This works on every 6.x release and does not change the log level of other stderr text.
+- Or enable **Include ERROR level** on the [Key Value Data](/manual/log-filters/key-value-data.md) filter for that step. It is off by default. A matching ERROR line stays ERROR in the log and is also stored in the data context. Jobs that leave it off are unchanged. Highlight and the formatted-data renderer do not have this option.
+
+Stdout example:
 
 ```bash
 echo "RUNDECK:DATA:mykey=myvalue"

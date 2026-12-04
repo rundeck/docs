@@ -2,7 +2,7 @@
 
 The Key Value Data log filter can parse the output of a workflow step with a regular expression to create a key/value data that is exported to the workflow as a context variable for use in later workflow steps.
 
-The filter reads only log lines at level NORMAL. Since Rundeck 6.0, a script step on the server node logs stderr at ERROR, so a `RUNDECK:DATA` line written to stderr is not captured. Print those lines to stdout. See [Local script stderr is logged at ERROR](/upgrading/upgrading-to-6.0.md#local-script-stderr-logged-at-error).
+By default the filter reads only log lines at level NORMAL. Since Rundeck 6.0, a script step on the server node logs stderr at ERROR, so a `RUNDECK:DATA` line written to stderr is not captured unless you opt in. Enable **Include ERROR level** on that step, or print the line to stdout. The option is off by default, and the line stays at ERROR in the log. See [Local script stderr is logged at ERROR](/upgrading/upgrading-to-6.0.md#local-script-stderr-logged-at-error).
 
 ::: tip
 By default, this plugin captures only the first match per line of log output. To capture multiple matches from a single log line, enable the **Allow Multiple Matches** option.
@@ -23,6 +23,7 @@ The main configuration components are:
   - **Name Data** - Variable key name (used with single capture group)
   - **Log Data** - Display captured data in logs (Checkbox)
   - **Allow Multiple Matches** - Capture multiple matches per line (Checkbox)
+  - **Include ERROR level** - Also capture matching lines logged at ERROR (Checkbox, off by default)
 
 ### Pattern Matching
 
@@ -43,6 +44,13 @@ Log Data is a checkbox that, if checked, will add tabular output of what is capt
 Match Substrings is a checkbox that, if checked, will allow the Pattern to match substrings within a line of log output. If unchecked, the Pattern must match the entire line of log output.
 
 By default, the pattern field is set to: `^RUNDECK:DATA:(.+?)\s*=\s*(.+)$`
+
+### Include ERROR level
+
+Off by default. When unchecked, only NORMAL lines are captured. When checked, a matching ERROR line is captured as well and remains ERROR in the execution log. WARN, DEBUG, and VERBOSE lines are not captured.
+
+Use this when a script on the server node prints `RUNDECK:DATA` to stderr. Leaving it unchecked keeps the current behavior for every other job.
+
 ### Allow Multiple Matches
 
 When enabled, this option allows the plugin to capture multiple key-value pairs from a single log line. This is useful when:
