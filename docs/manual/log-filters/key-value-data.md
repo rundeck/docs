@@ -2,6 +2,8 @@
 
 The Key Value Data log filter can parse the output of a workflow step with a regular expression to create a key/value data that is exported to the workflow as a context variable for use in later workflow steps.
 
+The filter reads only log lines at level NORMAL. Since Rundeck 6.0, a script step on the server node logs stderr at ERROR, so a `RUNDECK:DATA` line written to stderr is not captured. Print those lines to stdout. See [Local script stderr is logged at ERROR](/upgrading/upgrading-to-6.0.md#local-script-stderr-logged-at-error).
+
 ::: tip
 By default, this plugin captures only the first match per line of log output. To capture multiple matches from a single log line, enable the **Allow Multiple Matches** option.
 
