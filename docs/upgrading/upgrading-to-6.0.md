@@ -58,9 +58,11 @@ Legacy **`/metrics/*`** HTTP is scheduled for **removal in Rundeck 7.0**; plan t
 
 The legacy Ant-based local executor has been removed in Rundeck 6.0. Local execution now uses Java `ProcessBuilder` exclusively.
 
-In 5.x the Ant executor was the default. The ProcessBuilder executor was used only when `rundeck.feature.newLocalNodeExecutor.enabled` was set. That flag is removed in 6.0 and is ignored if it is still present. Leaving it in the configuration does not cause an error.
+In 5.x the Ant executor was the default and was registered as `local`. The ProcessBuilder executor was `newlocal`, and it was used only when `rundeck.feature.newLocalNodeExecutor.enabled` was set. That flag is removed in 6.0 and is ignored if it is still present. Leaving it in the configuration does not cause an error.
 
-**Action required only if a node sets `local-node-executor="legacy"`.** That provider no longer exists, and the node fails with "provider not found". Remove the attribute. If you never set it, no action is required for the executor itself.
+In 6.0, `local` is the ProcessBuilder executor. `newlocal` remains an alias. Either value still works.
+
+**Action required only if the local executor is set to a provider name that does not exist.** That setting can be the node attribute `local-node-executor`, or `service.NodeExecutor.default.local.provider` in `project.properties` or `framework.properties`. The node then fails with "provider not found". Remove the setting, or set it to `local`. If you never set a provider name, no action is required for the executor itself.
 
 ### Local script stderr is logged at ERROR {#local-script-stderr-logged-at-error}
 
