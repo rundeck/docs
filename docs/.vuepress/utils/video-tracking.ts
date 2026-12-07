@@ -116,6 +116,9 @@ async function trackEmbed(iframe: HTMLIFrameElement): Promise<void> {
   };
 
   const checkProgress = () => {
+    // Don't record milestones while consent is revoked, so they can still be
+    // sent if consent is granted again later.
+    if (!hasConsent()) return;
     const duration = player.getDuration();
     const current = player.getCurrentTime();
     if (!duration || !Number.isFinite(duration)) return;
@@ -132,6 +135,7 @@ async function trackEmbed(iframe: HTMLIFrameElement): Promise<void> {
     events: {
       onStateChange: ({ data }) => {
         if (data === YT.PlayerState.PLAYING) {
+          if (!hasConsent()) return;
           if (!state.started) {
             state.started = true;
             sendEvent('video_start', { video_id: videoId });
@@ -139,6 +143,7 @@ async function trackEmbed(iframe: HTMLIFrameElement): Promise<void> {
           if (pollTimer === undefined) pollTimer = window.setInterval(checkProgress, PROGRESS_POLL_MS);
         } else if (data === YT.PlayerState.ENDED) {
           stopPolling();
+          if (!hasConsent()) return;
           if (!state.milestones.has(100)) {
             state.milestones.add(100);
             sendEvent('video_progress', { video_id: videoId, video_progress: 100 });
@@ -151,11 +156,13 @@ async function trackEmbed(iframe: HTMLIFrameElement): Promise<void> {
     },
   });
 
-  // Stop polling if the embed is removed by SPA navigation
+  // Clean up if the embed is removed by SPA navigation: stop polling and
+  // destroy the player so the YouTube API releases its listeners.
   const removalObserver = new MutationObserver(() => {
     if (!iframe.isConnected) {
       stopPolling();
       removalObserver.disconnect();
+      player.destroy();
     }
   });
   removalObserver.observe(document.body, { childList: true, subtree: true });
