@@ -426,6 +426,17 @@ In the execution log:
 - **Conditions Met**: Substeps appear in the log and execute normally
 - **Conditions Not Met**: A log message indicates the conditional step was skipped, and substeps do not appear
 
+### Skipped Steps
+
+When a conditional step's conditions are not met, its substeps are recorded with the `SKIPPED` state. A skipped step is a completed, neutral state: it is not a failure, and it does not make the node or the execution incomplete.
+
+- In the Nodes view, skipped steps show a **Skipped** badge. A node whose steps all succeeded or were skipped shows as complete, for example "All Steps OK (1 skipped)".
+- A step that was never reached, because the start conditions of a job's rules were not met, keeps the **Not Started** state. The node is then shown as incomplete.
+- Use **Hide skipped steps** to hide skipped step rows, and **Hide incomplete nodes** to hide nodes with steps that did not run. See [Executions](/manual/07-executions.md#report).
+- The Execution State API reports skipped steps as `SKIPPED`. See [Execution State](/api/index.md#execution-state).
+
+For Node Conditional Logic, the state is recorded per node: the step is `SKIPPED` on nodes that fail the condition, and runs normally on the others.
+
 ### Workflow Strategies
 
 Conditional Logic steps work with Sequential, Parallel, and Node First strategies (not Ruleset):
