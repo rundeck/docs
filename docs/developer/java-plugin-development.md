@@ -498,11 +498,13 @@ private String apiKey;
 ```
 
 **Available scopes:**
-- `InstanceOnly` - Only from instance configuration (default)
+- `InstanceOnly` - Only from instance configuration
 - `Instance` - Instance and all earlier levels
 - `Framework` - Only framework properties
 - `ProjectOnly` - Only project properties
 - `Project` - Project and framework properties
+
+The default when `scope` is omitted depends on the plugin service type. See [Default Scope When `scope` Is Omitted](/developer/plugin-properties.md#default-scope-when-scope-is-omitted).
 
 See [Property Scopes](/developer/plugin-properties.md#property-scopes) for complete documentation.
 
