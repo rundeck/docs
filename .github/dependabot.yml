@@ -1,0 +1,43 @@
+version: 2
+registries:
+  pd-npm:
+    type: npm-registry
+    url: https://npm.artifacts.pd-internal.com/npm/
+    token: ${{ secrets.CLOUDSMITH_API_KEY }}
+    replaces-base: true
+
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    registries: [pd-npm]
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 4
+    labels: [dependencies]
+    commit-message:
+      prefix: "deps"
+    groups:
+      vuepress:
+        patterns: ["vuepress*", "@vuepress/*", "vuepress-*"]
+        update-types: [minor, patch]
+      npm-minor-patch:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "vuepress*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@vuepress/*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 4
+    labels: [dependencies]
+    groups:
+      actions:
+        patterns: ["*"]
