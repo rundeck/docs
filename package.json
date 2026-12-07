@@ -39,7 +39,7 @@
     "@vuepress/plugin-register-components": "2.0.0-rc.134",
     "@vuepress/plugin-remove-pwa": "2.0.0-rc.134",
     "@vuepress/theme-default": "2.0.0-rc.134",
-    "dotenv": "^17.0.0",
+    "dotenv": "^18.0.10",
     "hls.js": "^1.5.8",
     "markdown-it-deflist": "^3.0.0",
     "markdown-it-implicit-figures": "^0.12.0",
