@@ -18,7 +18,7 @@ feed:
 5.11.0 has been updated to fix some critical bugs.  Please use the [5.11.1 Release](version-5.11.1.md).
 :::
 
-<VidStack src="youtube/u-JcLa9XcJQ" poster="https://img.youtube.com/vi/u-JcLa9XcJQ/maxresdefault.jpg"/>
+<YouTubeEmbed src="https://www.youtube-nocookie.com/embed/u-JcLa9XcJQ"/>
 
 ### MongoDB Job Step Plugin
 
