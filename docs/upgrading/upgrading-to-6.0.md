@@ -58,11 +58,23 @@ Legacy **`/metrics/*`** HTTP is scheduled for **removal in Rundeck 7.0**; plan t
 
 The legacy Ant-based local executor has been removed in Rundeck 6.0. Local execution now uses Java `ProcessBuilder` exclusively.
 
-If you previously set `local-node-executor="legacy"` in configuration, this will now result in a "provider not found" error. The `newLocalNodeExecutor` feature flag has been removed and will be ignored if present in your configuration.
+In 5.x the Ant executor was the default and was registered as `local`. The ProcessBuilder executor was `newlocal`, and it was used only when `rundeck.feature.newLocalNodeExecutor.enabled` was set. That flag is removed in 6.0 and is ignored if it is still present. Leaving it in the configuration does not cause an error.
 
-**Action required:** Remove any `local-node-executor="legacy"` configuration and the `newLocalNodeExecutor` flag if present. The modern local executor (which has been the default since earlier versions) will be used automatically.
+In 6.0, `local` is the ProcessBuilder executor. `newlocal` remains an alias. Either value still works.
 
-This change only affects environments that explicitly forced the legacy executor behavior via feature flags. If you haven't manually configured this setting, no action is required.
+**Action required only if the local executor is set to a provider name that does not exist.** That setting can be the node attribute `local-node-executor`, or `service.NodeExecutor.default.local.provider` in `project.properties` or `framework.properties`. The node then fails with "provider not found". Remove the setting, or set it to `local`. If you never set a provider name, no action is required for the executor itself.
+
+### Local script stderr is logged at ERROR {#local-script-stderr-logged-at-error}
+
+The Ant executor logged a local script's stderr at the same level as stdout (NORMAL). The ProcessBuilder executor logs that stderr at ERROR.
+
+Log filters that read only NORMAL lines no longer see data written to stderr. [Key Value Data](/manual/log-filters/key-value-data.md) is the common case: a line such as `RUNDECK:DATA:mykey=myvalue` on stderr is stored in the execution log and is not captured, so `${data.mykey}` stays empty. Stdout is unchanged. The same limit applies to other NORMAL-only filters, such as Highlight and the formatted-data renderer.
+
+This applies to script steps that run on the server node (no node filter, or a step that targets `localhost`). Python `logging` writes to stderr by default, so those lines are affected. A non-zero exit code still fails the step. Remote execution, such as SSH, is not part of this change.
+
+**To capture the line,** enable **Include ERROR level** on the [Key Value Data](/manual/log-filters/key-value-data.md) filter for that step. It is off by default. A matching ERROR line stays ERROR in the log and is stored in the data context. Jobs that leave it off are unchanged. Highlight and the formatted-data renderer do not have this option.
+
+On a 6.x release that does not include that checkbox yet, print the data line to stdout instead.
 
 ## Activity RSS feed (deprecated; off by default) {#activity-rss-feed-server-feature-removed}
 
