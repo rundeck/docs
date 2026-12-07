@@ -20,16 +20,14 @@ updates:
     commit-message:
       prefix: "deps"
     groups:
-      vuepress:
-        patterns: ["vuepress*", "@vuepress/*", "vuepress-*"]
-        update-types: [minor, patch]
       npm-minor-patch:
         update-types: [minor, patch]
+    # VuePress 2 is still on 2.0.0-rc.N prereleases, so semver-major filters
+    # never match. Block all automated VuePress bumps; upgrade them manually.
     ignore:
-      - dependency-name: "vuepress*"
-        update-types: ["version-update:semver-major"]
+      - dependency-name: "vuepress"
+      - dependency-name: "vuepress-*"
       - dependency-name: "@vuepress/*"
-        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: "/"
