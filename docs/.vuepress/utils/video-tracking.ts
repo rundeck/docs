@@ -109,6 +109,9 @@ async function trackEmbed(iframe: HTMLIFrameElement): Promise<void> {
   enableJsApi(iframe);
   const YT = await loadApi();
 
+  // The embed may have been removed by SPA navigation while the API loaded.
+  if (!iframe.isConnected) return;
+
   let pollTimer: number | undefined;
   const stopPolling = () => {
     if (pollTimer !== undefined) window.clearInterval(pollTimer);
@@ -144,9 +147,13 @@ async function trackEmbed(iframe: HTMLIFrameElement): Promise<void> {
         } else if (data === YT.PlayerState.ENDED) {
           stopPolling();
           if (!hasConsent()) return;
-          if (!state.milestones.has(100)) {
-            state.milestones.add(100);
-            sendEvent('video_progress', { video_id: videoId, video_progress: 100 });
+          // Playback can end before the next poll (for example after seeking
+          // near the end), so report every milestone not yet sent.
+          for (const milestone of VIDEO_MILESTONES) {
+            if (!state.milestones.has(milestone)) {
+              state.milestones.add(milestone);
+              sendEvent('video_progress', { video_id: videoId, video_progress: milestone });
+            }
           }
           sendEvent('video_complete', { video_id: videoId });
         } else {
@@ -169,6 +176,8 @@ async function trackEmbed(iframe: HTMLIFrameElement): Promise<void> {
 }
 
 function trackAll(): void {
+  // Never load the YouTube API or enable JS tracking without consent.
+  if (!hasConsent()) return;
   document.querySelectorAll<HTMLIFrameElement>(EMBED_SELECTOR).forEach((iframe) => {
     void trackEmbed(iframe);
   });
@@ -176,10 +185,16 @@ function trackAll(): void {
 
 /**
  * Start tracking YouTube embeds on this and later (SPA-navigated) pages.
- * Call once, after analytics consent has been granted.
+ * Call after analytics consent has been granted. Calling it again (for
+ * example when consent is granted again after being revoked) rescans the
+ * current page.
  */
 export function setupVideoTracking(): void {
-  if (typeof window === 'undefined' || initialized) return;
+  if (typeof window === 'undefined') return;
+  if (initialized) {
+    trackAll();
+    return;
+  }
   initialized = true;
 
   trackAll();
