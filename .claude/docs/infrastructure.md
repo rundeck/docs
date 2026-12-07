@@ -4,7 +4,7 @@
 
 | Workflow | Trigger | Purpose |
 |---|---|---|
-| `check-milestone.yml` | `pull_request_target` (`opened`, `synchronize`, `reopened`, `milestoned`, `demilestoned`) on `4.0.x` | Enforces milestone on every PR |
+| `check-milestone.yml` | `pull_request` (`opened`, `synchronize`, `reopened`, `milestoned`, `demilestoned`) on `4.0.x` | Enforces milestone on every PR |
 | `snyk-scan.yml` | `pull_request` + `push` | Snyk security scan; monitors default branch, blocks on high-severity vulns |
 | `build-check.yml` | `pull_request` + `workflow_dispatch` | Runs `npm run docs:build` to confirm the VuePress site builds; no publish step. Catches version-pin/build breakage on PRs (e.g. Renovate) whose source branch doesn't match the CircleCI publish filter |
 | `update-pr-feed.yml` | `workflow_dispatch` | Updates PR feed config for a given RBA tag, regenerates feed files, opens a PR |
