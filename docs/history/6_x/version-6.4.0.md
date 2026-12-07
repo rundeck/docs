@@ -120,7 +120,7 @@ Git SCM import and export can optionally restrict remote URL schemes and reject 
 
 #####  ::circle-dot:: [Identify node sources in ProjectNodeSupport log messages](https://github.com/rundeck/rundeck/pull/10765)
   
-Node source log messages now identify the project, source index and type, and can log when each node source starts and finishes loading, with node count and duration (DEBUG level, `logger.com.dtolabs.rundeck.core.common.ProjectNodeSupport=DEBUG`). When a cached node source fails, the log says cached nodes are being used. On the node sources page, each error of a node source (for example each failed EC2 region) is shown on its own line.
+Node source log messages now identify the project, source index and type, and can log when each node source starts and finishes loading, with node count and duration, when the `com.dtolabs.rundeck.core.common.ProjectNodeSupport` logger is set to `debug` in `log4j2.properties` (see [Troubleshooting Node Source loading](../../manual/projects/resource-model-sources/index.md#troubleshooting-node-source-loading)). When a cached node source fails, the log says cached nodes are being used. On the node sources page, each error of a node source (for example each failed EC2 region) is shown on its own line.
 
 **API change:** the `errors` text in `GET /project/{project}/sources` and `GET /project/{project}/source/{index}` now separates multiple errors with newlines instead of `; `. Clients that parse this text should split on newlines.
 

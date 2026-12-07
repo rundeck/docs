@@ -306,8 +306,6 @@ To see how the plugin connects to CyberArk, set the log level for the plugin's l
 ```properties
 logger.cyberark.name = com.rundeck.storage.plugin.cyberark
 logger.cyberark.level = debug
-logger.cyberark.additivity = false
-logger.cyberark.appenderRef.rundeck.ref = rundeck
 ```
 
 Debug logging records:
