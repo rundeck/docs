@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "ansi-html-community": "0.0.8",
-    "glob": "^13.0.6",
+    "glob": "^14.0.6",
     "markdown-it-include": "^2.0.0",
     "openapi-explorer": "2.4.838",
     "swagger-ui-dist": "^5.9.0",
