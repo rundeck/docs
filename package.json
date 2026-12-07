@@ -69,7 +69,7 @@
     },
     "nostics": "1.4.0",
     "fast-uri": "4.2.4",
-    "brace-expansion": "5.0.13",
+    "brace-expansion": "5.1.0",
     "js-yaml": "4.3.2",
     "qs": "6.17.1",
     "gray-matter": {
