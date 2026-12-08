@@ -171,7 +171,7 @@ See the [Execution Metrics Reference](/administration/monitoring/execution-metri
 ### Node Metrics
 - `rundeck_project_nodes` - Node count, tagged by project
 - `rundeck_project_nodes_source_errors` - Node sources that failed in the latest load, tagged by project
-- `rundeck_project_nodes_last_load_timestamp_seconds` - Time of the last load in which every node source succeeded, tagged by project
+- `rundeck_project_nodes_last_load_timestamp_seconds` - Time of the last completed node load, tagged by project
 
 See the [Node Metrics Reference](/administration/monitoring/node-metrics.md) for details and example queries.
 

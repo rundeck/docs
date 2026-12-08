@@ -22,12 +22,12 @@ Scraping never calls a node source. Values are set after each node load and read
 |---|---|---|
 | `rundeck_project_nodes` | `project` | Number of nodes in the most recently loaded node set. After a load where some node sources failed, this is the partial set, the same set the node list in the UI shows. |
 | `rundeck_project_nodes_source_errors` | `project` | Number of node sources that failed in the most recent load. A source counts as failed if it did not load, did not initialize, or fell back to its cached nodes. `0` means every source loaded. |
-| `rundeck_project_nodes_last_load_timestamp_seconds` | `project` | Unix time, in seconds, of the most recent load in which every node source succeeded. It stops advancing while any source fails, so an old value means a source has been failing. `0` means no load has fully succeeded yet. |
+| `rundeck_project_nodes_last_load_timestamp_seconds` | `project` | Unix time, in seconds, of the most recent completed load, also when some node sources failed. An old value means the project's nodes are no longer being reloaded. Use `rundeck_project_nodes_source_errors` to see failing sources. |
 
 Rundeck loads a project's nodes the first time they are needed, so a project has no series until its nodes have been loaded once. Each project produces three series. The metrics are per instance. In a cluster, each instance reports the nodes it loaded.
 
 ::: tip When the error state is unknown
-If a load cannot report its source errors, the node count still updates, and `rundeck_project_nodes_source_errors` and `rundeck_project_nodes_last_load_timestamp_seconds` keep their previous values.
+If a load cannot report its source errors, the node count and `rundeck_project_nodes_last_load_timestamp_seconds` still update, and `rundeck_project_nodes_source_errors` keeps its previous value.
 :::
 
 ## Configuration
@@ -59,7 +59,7 @@ rundeck_project_nodes == 0
 rundeck_project_nodes_source_errors > 0
 ```
 
-**Projects with no fully successful load in the last hour:**
+**Projects whose nodes have not been loaded in the last hour:**
 ```promql
 time() - rundeck_project_nodes_last_load_timestamp_seconds > 3600
 ```
