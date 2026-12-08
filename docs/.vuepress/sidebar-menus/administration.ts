@@ -214,7 +214,8 @@ export default [{
                   '/administration/monitoring/',
                   '/administration/monitoring/configuration.md',
                   '/administration/monitoring/monitoring.md',
-                  '/administration/monitoring/execution-metrics.md'
+                  '/administration/monitoring/execution-metrics.md',
+                  '/administration/monitoring/node-metrics.md'
                 ]
               }
             ]},

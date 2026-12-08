@@ -168,6 +168,13 @@ Rundeck exposes a wide variety of metrics. Some commonly monitored metrics inclu
 
 See the [Execution Metrics Reference](/administration/monitoring/execution-metrics.md) for the full list of series, tags, the optional `job_id`/`job_name` dimension, and example queries.
 
+### Node Metrics
+- `rundeck_project_nodes` - Node count, tagged by project
+- `rundeck_project_nodes_source_errors` - Node sources that failed in the latest load, tagged by project
+- `rundeck_project_nodes_last_load_timestamp_seconds` - Time of the last load in which every node source succeeded, tagged by project
+
+See the [Node Metrics Reference](/administration/monitoring/node-metrics.md) for details and example queries.
+
 :::tip Discovering Metrics
 Use `/monitoring/metrics` to get a complete list of available metrics for your Rundeck instance. Metric names may vary slightly between versions as new metrics are added.
 :::
