@@ -1,6 +1,6 @@
 # Node Metrics Reference
 
-Rundeck 7.1.0 adds per-project node metrics on the modern monitoring endpoint (`/monitoring/prometheus`), so you can alert on a project whose node count drops, or whose node sources stop loading, directly from Prometheus and Grafana.
+Rundeck 7.1.0 adds per-project node metrics on the modern monitoring endpoint (`/monitoring/prometheus`), so you can alert on a project whose node count drops, or whose nodes stop being reloaded, directly from Prometheus and Grafana.
 
 These metrics are registered directly on the Micrometer registry, so they follow standard Prometheus naming: dots become underscores.
 
@@ -21,14 +21,9 @@ Scraping never calls a node source. Values are set after each node load and read
 | Metric | Tags | Description |
 |---|---|---|
 | `rundeck_project_nodes` | `project` | Number of nodes in the most recently loaded node set. After a load where some node sources failed, this is the partial set, the same set the node list in the UI shows. |
-| `rundeck_project_nodes_source_errors` | `project` | Number of node sources that failed in the most recent load. A source counts as failed if it did not load, did not initialize, or fell back to its cached nodes. `0` means every source loaded. |
-| `rundeck_project_nodes_last_load_timestamp_seconds` | `project` | Unix time, in seconds, of the most recent completed load, also when some node sources failed. An old value means the project's nodes are no longer being reloaded. Use `rundeck_project_nodes_source_errors` to see failing sources. |
+| `rundeck_project_nodes_last_load_timestamp_seconds` | `project` | Unix time, in seconds, of the most recent completed load, also when some node sources failed. An old value means the project's nodes are no longer being reloaded. |
 
-Rundeck loads a project's nodes the first time they are needed, so a project has no series until its nodes have been loaded once. Each project produces three series. The metrics are per instance. In a cluster, each instance reports the nodes it loaded.
-
-::: tip When the error state is unknown
-If a load cannot report its source errors, the node count and `rundeck_project_nodes_last_load_timestamp_seconds` still update, and `rundeck_project_nodes_source_errors` keeps its previous value.
-:::
+Rundeck loads a project's nodes the first time they are needed, so a project has no series until its nodes have been loaded once. Each project produces two series. The metrics are per instance. In a cluster, each instance reports the nodes it loaded.
 
 ## Configuration
 
@@ -52,11 +47,6 @@ rundeck_project_nodes
 **Projects with no nodes:**
 ```promql
 rundeck_project_nodes == 0
-```
-
-**Projects where a node source is failing:**
-```promql
-rundeck_project_nodes_source_errors > 0
 ```
 
 **Projects whose nodes have not been loaded in the last hour:**
