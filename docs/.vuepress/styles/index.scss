@@ -431,3 +431,13 @@ openapi-explorer {
   --nav-hover-bg-color: var(--grey12);
   --nav-hover-text-color: var(--text-color);
 }
+// Wrap content in <div class="hide-figcaption"> to hide image captions visually.
+// The caption text stays available to screen readers because the image alt text is moved into it.
+.hide-figcaption figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

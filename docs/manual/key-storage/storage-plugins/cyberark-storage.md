@@ -279,3 +279,41 @@ CCP Mode requires the explicit configuration of the availability check path that
 ```
 
 :::
+
+## Troubleshooting
+
+### Errors reading a key
+
+In CCP mode, the plugin reports a key as **not found** only when CyberArk replies that the object does not exist (a 404 reply with the CCP error code `APPAP004E`). The error reads `CyberArk key not found: <path>`, and the plugin logs the CCP `ErrorMsg` at the info level.
+
+Any other failure is reported as an error that names CyberArk and the key path:
+
+- **A 404 reply that is not `APPAP004E`**, or a 404 with no CCP error. This usually means the **Base URL** or the **Name of CCP WebService** is wrong. The error includes the start of the reply (up to 300 characters) and points to these two properties.
+- **A 401, 403 or 5xx reply**, such as credentials that are rejected, an AppID that is not authorized to read the account, or a CCP outage. The error includes the HTTP status, the safe, the object, and the CCP `ErrorCode` and `ErrorMsg` values.
+- **A reply that has no usable content**, such as an empty response or a response with no `Content` value.
+- **A configuration problem**, such as a blank **Base URL**, or a keystore setting that is missing, unreadable, has a wrong password, or names an alias that is not in the keystore. The error names the property to fix.
+
+These details never include the secret itself. A job option that reads its default from a CyberArk key shows these errors in the job log. See [Secure Options using Key Storage](/manual/jobs/job-options.md#secure-options-using-key-storage).
+
+In CCP mode, the plugin's availability check never fails with an error. If the check cannot complete, the plugin writes a warning to its log and reports that CyberArk is not available.
+
+In REST mode, the plugin logs on again automatically when the logon token expires. The request that finds the expired token is repeated with the new token.
+
+### Enable debug logging
+
+To see how the plugin connects to CyberArk, set the log level for the plugin's logger to `debug` in the `log4j2.properties` file of the process that runs the plugin:
+
+```properties
+logger.cyberark.name = com.rundeck.storage.plugin.cyberark
+logger.cyberark.level = debug
+```
+
+Debug logging records:
+
+- The mode and URLs the plugin uses at startup.
+- Each logon step.
+- Each PasswordVault and CCP request, with its HTTP method, URL, status, and timing, and the safe and account that were looked up.
+
+Set the level to `trace` to also log the request headers. The `Authorization` header is redacted.
+
+Passwords, logon tokens and request or response bodies are never written to the log.

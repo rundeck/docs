@@ -3367,6 +3367,123 @@ The list of succeeded/failed will contain objects of this form:
 * `error` sub-element - result error message for the request
 * `errorCode` attribute - a code indicating the type of failure, currently one of `failed`, `unauthorized` or `notfound`.
 
+### Bulk Move Jobs to a Group (Commercial)
+
+:::enterprise
+:::
+
+:::tip Availability
+Available in Runbook Automation SaaS, and in self-hosted Runbook Automation starting in version 6.4.0.
+:::
+
+Move up to 500 jobs in a project into a target group (or to the top level). Each job is updated in place through the job definition import path, preserving its UUID, definition, schedule, `createdBy`/`created` audit fields, and execution history. As with [Importing Jobs](#importing-jobs), a moved job is saved by the requesting user (`lastModifiedBy`, `lastModified`, and the saved schedule owner are updated).
+
+Job names do not need to be unique within a group:
+
+* When `overwrite` is `false` (default), a moved job coexists with any same-name job in the target group and is listed in `warnings.duplicateNames` (limited to conflicting jobs the caller can `view` or `read`).
+* When `overwrite` is `true`, pre-existing same-name jobs in the target group are deleted after the move succeeds. Their executions remain in the activity history (unlinked from the deleted job), while their job definitions, statistics, and uploaded option files are removed. Jobs included in the same request are never deleted; conflicting jobs in the same request fail to move instead.
+
+**Authorization required:**
+
+* `update` on each selected `job` in its current group.
+* `create` and `update` on `job` matching the target group and job name.
+* When `overwrite` is `true` and a same-name job exists in the target group: `delete` on both the project-level `resource` (`kind: job`) and the specific `job` to replace (checked before moving; if denied, the job fails with `replace.unauthorized` and nothing is moved or deleted).
+* Same-name jobs in the target group that the caller cannot `view` or `read` are omitted from `warnings.duplicateNames`, `moved[].replaced`, and `moved[].replaceErrors[].id`.
+
+Since: v61
+
+**Request:**
+
+```text
+POST /api/61/project/[PROJECT]/jobs/group/move
+```
+
+URL Parameters:
+
+`PROJECT`
+:   Project name. Returns `404 Not Found` if the project does not exist.
+
+`Content-Type: application/json`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `ids` | array of strings | Yes | UUIDs of the jobs to move (`1` to `500` non-empty IDs per request). Duplicate IDs are ignored. |
+| `group` | string or `null` | No | Target group path using `/` to separate subgroups (for example, `ops/maintenance`). Leading, trailing, and repeated slashes and surrounding whitespace are normalized. Omitting `group` or passing `null`, `""`, or `"/"` moves the jobs to the top level. Creates the group if it does not exist. |
+| `overwrite` | boolean | No | Defaults to `false`. When `true` (or `"true"`), deletes pre-existing same-name jobs in the target group after the move succeeds. |
+
+```json
+{
+  "ids": [
+    "0bafa429-96ab-4568-ac60-0a440bc11f26",
+    "1cbfa429-96ab-4568-ac60-0a440bc11f27"
+  ],
+  "group": "ops/maintenance",
+  "overwrite": false
+}
+```
+
+**Response:**
+
+`200 OK` (`Content-Type: application/json`)
+
+Returns `400 Bad Request` if the body is not a valid JSON object, `ids` is missing or empty, `ids` contains more than 500 entries, `group` is neither a string nor `null`, or the requested API version is below `61`. Individual job move failures still return `200 OK` with `allsuccessful: false` and details in `failed`.
+
+```json
+{
+  "requestCount": 2,
+  "allsuccessful": false,
+  "moved": [
+    {
+      "id": "0bafa429-96ab-4568-ac60-0a440bc11f26",
+      "name": "backup",
+      "group": "ops/maintenance",
+      "previousGroup": "ops"
+    }
+  ],
+  "skipped": [],
+  "failed": [
+    {
+      "id": "1cbfa429-96ab-4568-ac60-0a440bc11f27",
+      "errorCode": "notfound",
+      "message": "Job not found: 1cbfa429-96ab-4568-ac60-0a440bc11f27"
+    }
+  ],
+  "warnings": {
+    "duplicateNames": [
+      {
+        "id": "0bafa429-96ab-4568-ac60-0a440bc11f26",
+        "name": "backup",
+        "group": "ops/maintenance"
+      }
+    ],
+    "scmImport": false
+  }
+}
+```
+
+Response fields:
+
+| Field | Type | Description |
+|---|---|---|
+| `requestCount` | integer | Number of non-empty job IDs submitted in `ids`. |
+| `allsuccessful` | boolean | `true` if `failed` is empty. Skipped jobs (already in the target group) do not count as failures. |
+| `moved` | array | Jobs moved to the target group. Each item includes `id`, `name`, `group` (`null` for top level), and `previousGroup` (`null` for top level). When `overwrite` is `true` and same-name jobs existed in the target group, the item also includes `replaced` (array of deleted job UUIDs visible to the caller) and, if any deletion failed, `replaceErrors` (array of `{id?, message}`). |
+| `skipped` | array | Jobs already in the normalized target group (`id`, `name`, `group`). |
+| `failed` | array | Jobs that could not be moved (`id`, `errorCode`, `message`, plus `name` and `group` when the job exists and the caller is authorized to update it). |
+| `warnings.duplicateNames` | array | Moved jobs (`id`, `name`, `group`) that now share a name in the target group with another job visible to the caller (`overwrite: false` only). |
+| `warnings.scmImport` | boolean | `true` when at least one job was moved and the project has an SCM Import plugin configured (uncommitted moves will be reverted on the next import). Always `false` when `moved` is empty. |
+
+Failure `errorCode` values in `failed`:
+
+| `errorCode` | Meaning |
+|---|---|
+| `notfound` | Job UUID does not exist in `PROJECT`. |
+| `unauthorized` | Caller lacks `update` permission on the job in its current group (`name` and `group` are omitted). |
+| `conflict.selected` | `overwrite` is `true` and the conflicting same-name job in the target group is also in `ids`. |
+| `duplicate.selection` | `overwrite` is `true` and another job with the same name in `ids` is already moving to the target group in the same request. |
+| `replace.unauthorized` | `overwrite` is `true` and the caller lacks `delete` permission on an existing same-name job in the target group. |
+| `failed` | Job update/validation failed (for example, missing `create` or `update` permission on the target group) or an unexpected error occurred. |
+
 ### Get Job Metadata
 
 Get metadata about a specific job.
@@ -5520,7 +5637,7 @@ See [Listing Resources](#listing-resources).
 **Response:**
 
 The response contains a set of `source` objects, each describes the `index`, the `type`, and details about the `resources`. If the
-source had any error, that is included as `errors`.
+source had any error, that is included as `errors`. If a source has more than one error, for example one for each failed region of an AWS EC2 node source, the `errors` string has one error on each line, separated by newlines.
 
 Resources data includes any `description` provided by the source, whether it is `empty`, and
 whether it is `writeable`.  The `href` indicates the URL for [Listing and Updating the resources for the source][/api/V/project/\[PROJECT\]/source/\[INDEX\]/resources].
@@ -5559,7 +5676,7 @@ whether it is `writeable`.  The `href` indicates the URL for [Listing and Updati
 
 **Response:**
 
-A single `source` for the given index, as described in [List Resource Model Sources For a Project][/api/V/project/\[PROJECT\]/sources].
+A single `source` for the given index, as described in [List Resource Model Sources For a Project][/api/V/project/\[PROJECT\]/sources]. Multiple errors in `errors` are separated by newlines.
 
 #### List Resources of a Resource Model Source
 
@@ -8497,6 +8614,10 @@ Content-Type: `application/json`:
 [/api/V/project/\[PROJECT\]/jobs/export][]
 
 * `GET` [Exporting Jobs](#exporting-jobs)
+
+[/api/V/project/\[PROJECT\]/jobs/group/move][]
+
+* `POST` [Bulk Move Jobs to a Group](#bulk-move-jobs-to-a-group-commercial)
 
 [/api/V/project/\[PROJECT\]/jobs/import][]
 
