@@ -4778,7 +4778,13 @@ Abort a running execution by ID.
 
 **Request:**
 
-    GET /api/{{ $apiMinVersion }}/execution/[ID]/abort
+    POST /api/{{ $apiMinVersion }}/execution/[ID]/abort
+
+::: warning
+
+This endpoint requires `POST` for all API versions. `GET` (accepted by earlier Rundeck releases, regardless of the API version in the URL) is no longer supported, to prevent cross-site request forgery from triggering execution control.
+
+:::
 
 Optional Parameters:
 
@@ -4877,8 +4883,13 @@ Run a command string.
 
 **Request:**
 
-    GET /api/{{ $apiMinVersion }}/project/[PROJECT]/run/command
-    POST /api/{{ $apiMinVersion }}/project/[PROJECT]run/command
+    POST /api/{{ $apiMinVersion }}/project/[PROJECT]/run/command
+
+::: warning
+
+This endpoint requires `POST` for all API versions. `GET` (accepted by earlier Rundeck releases, regardless of the API version in the URL) is no longer supported, to prevent cross-site request forgery from executing commands.
+
+:::
 
 The necessary content can be supplied as request Parameters:
 
@@ -4984,7 +4995,12 @@ Run a script downloaded from a URL.  (**API version 4** required.)
 **Request:**
 
     POST /api/{{ $apiMinVersion }}/project/[PROJECT]/run/url
-    GET /api/{{ $apiMinVersion }}/project/[PROJECT]/run/url
+
+::: warning
+
+This endpoint requires `POST` for all API versions. `GET` (accepted by earlier Rundeck releases, regardless of the API version in the URL) is no longer supported, to prevent cross-site request forgery from executing scripts.
+
+:::
 
 The request can be form content, or a JSON document.
 
@@ -8386,7 +8402,7 @@ Content-Type: `application/json`:
 
 [/api/V/execution/\[ID\]/abort][]
 
-* `GET` [Aborting Executions](#aborting-executions)
+* `POST` [Aborting Executions](#aborting-executions)
 
 [/api/V/execution/\[ID\]/output/state][]
 
