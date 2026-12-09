@@ -34,7 +34,7 @@ _To remediate:_ Declare the previously-undeclared options on the affected job(s)
 The [Rundeck MCP Server](/mcp/index.md) is now available. It is distributed separately from 6.2.0 and works with Rundeck 6.1.0 or later. The server connects MCP-compatible AI assistants (Claude Desktop, Claude Code, Cursor, VS Code, and others) to your Rundeck or Runbook Automation instance so you can query projects, generate and validate jobs, manage ACLs, and provision runners from chat, authenticated with your own API token.
 :::
 
-<VidStack src="youtube/G1QqzrxumhY" poster="https://img.youtube.com/vi/G1QqzrxumhY/maxresdefault.jpg"/>
+<YouTubeEmbed src="https://www.youtube-nocookie.com/embed/G1QqzrxumhY"/>
 
 ## Overview
 

@@ -14,7 +14,7 @@ feed:
 
 ## Overview
 
-<VidStack src="youtube/G1QqzrxumhY" poster="https://img.youtube.com/vi/G1QqzrxumhY/maxresdefault.jpg"/>
+<YouTubeEmbed src="https://www.youtube-nocookie.com/embed/G1QqzrxumhY"/>
 
 Rundeck 6.2.1 is a patch for two [6.2.0](/history/6_x/version-6.2.0.md) changes that broke some existing setups.
 

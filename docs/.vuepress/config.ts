@@ -293,16 +293,9 @@ export default defineUserConfig({
       icon: {
         assets: "fontawesome-with-brands",
       },
-      components: {
-        components: [
-          "PDF",
-          "VidStack"
-        ],
-        componentOptions: {
-          pdf: {
-            pdfjs: "/assets/lib/pdfjs/",
-          },
-        }
+      media: {
+        pdf: true,
+        embeds: ["youtube"],
       }
     },
     navbar: [
