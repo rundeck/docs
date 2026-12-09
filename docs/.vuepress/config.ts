@@ -115,6 +115,11 @@ export default defineUserConfig({
     contributors: false,
     plugins: {
       search: false,
+      // @vuepress/plugin-active-header-links rc.138 (pinned by theme-hope rc.111)
+      // predates VuePress rc.32's ScrollRestoration: its hash updates trigger
+      // scroll restores, so pages bounce between headings after scrolling back
+      // to the top. Re-enable once theme-hope ships active-header-links >= rc.142.
+      activeHeaderLinks: false,
       seo: {
         hostname: "https://docs.rundeck.com/",
         author: {
