@@ -9,7 +9,7 @@
 ## Installation
 To install a new Runbook Automation instance, download the latest version from [here](https://www.rundeck.com/downloads), and review requirements and deployment steps in the Deployment Guide.
 
-<PDF url="/files/pa-deployment-guide.pdf" page="1"/>
+<PDFViewer src="/files/pa-deployment-guide.pdf"/>
 
 ## Requirements
 The Runbook Automation environment needs the following shared resources:

@@ -12,7 +12,7 @@ feed:
 
 # 6.3.0 Release Notes
 
-<VidStack src="youtube/Lvak1PxVaIc" poster="https://img.youtube.com/vi/Lvak1PxVaIc/maxresdefault.jpg"/>
+<YouTubeEmbed src="https://www.youtube-nocookie.com/embed/Lvak1PxVaIc"/>
 
 ## Overview
 

@@ -49,7 +49,7 @@ Use the following steps to configure authentication for the PagerDuty plugins fo
 1. In the specific project, click on **Project Settings** in the lower left.
 2. Click on **Edit Configuration** then click on **Plugins**.
 ![Plugin Suite Project Settings](/assets/img/plugin-groups-project-settings.png)<br>
-3. Click on **+PluginGroup**.
+3. Click on **+ Plugin Config**.
 4. Select **PagerDuty** from the list.
 5. Click **Select** next to the **API Key** field and find the API Access Key stored in Key Storage.
 6. (Optional) Place a valid PagerDuty email address into the **PagerDuty Email** field. Specific plugins, such as **Add Incident Note**, require this field to be provided.

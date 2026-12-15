@@ -5,7 +5,8 @@ import Layout from "./layouts/Layout.vue";
 import NotFound from "./layouts/NotFound.vue";
 import CookieConsent from "./components/CookieConsent.vue";
 import DocSearchFilters from "./components/DocSearchFilters.vue";
-import { loadGA4, trackPageView, setupAutoTracking, setupVideoTracking, hasConsent } from "./utils/analytics";
+import { loadGA4, trackPageView, setupAutoTracking, hasConsent } from "./utils/analytics";
+import { setupVideoTracking } from "./utils/video-tracking";
 import { CONSENT_GRANTED_EVENT, CONSENT_REVOKED_EVENT, CONSENT_DENIED_EVENT } from "./utils/constants";
 import { initializeDocSearchFilters } from "./plugins/docsearch-filters";
 

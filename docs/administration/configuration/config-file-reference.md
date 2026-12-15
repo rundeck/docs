@@ -1121,6 +1121,8 @@ Enabled: true/false (default true).
 First Load Asynch: true/false
 : `rundeck.nodeService.nodeCache.firstLoadAsynch=false` The default for whether the first load of a project's nodes should be performed synchronously or not. If set to `true`, and the [Project Nodes > Synchronous First Load](/manual/projects/project-create.md#project-nodes) value is unset, then the initial load of a Project's nodes when the cache is empty will be done in the background asynchronously. Otherwise the initial load is done synchronously, possibly causing a delay at Rundeck startup or Job execution startup. A Project level configuration value will override this default.
 
+For projects with many Node Sources, see [Loading Node Sources in parallel](/manual/projects/resource-model-sources/index.md#loading-node-sources-in-parallel).
+
 ### Project Deletion
 
 Deferred project deletion: true/false (default true).
@@ -1131,6 +1133,18 @@ When set to `true`, the project is marked as disabled, the request returns immed
 When set to `false`, the deletion runs as part of the request, and any error is returned to the caller. Deleting a project with many executions can take some time, so make sure load balancers or proxies in front of Rundeck allow enough time for the request to complete.
 
 For Docker images, use the `RUNDECK_PROJECTSERVICE_DEFERREDPROJECTDELETE` environment variable.
+
+### Git SCM
+
+Optional controls for Git Import and Export. Both are off by default. See [Git Plugin — Remote restrictions](/manual/projects/scm/git.md#remote-restrictions).
+
+Allowed URL schemes (unset by default).
+: `rundeck.scm.git.allowedSchemes` Comma-separated schemes, for example `https,http,ssh`. `ssh` includes `ssh://` and `git@host:path`. `file` includes `file://` and a local path. A blank value counts as unset.
+
+Block internal addresses: true/false (default false).
+: `rundeck.scm.git.blockInternalAddresses=false` When `true`, Git SCM rejects an internal host.
+
+A saved value applies on the next Git operation, without a restart. The first non-blank value wins: **System Menu → System Configuration → SCM** (Commercial), then `rundeck-config.properties`, then `framework.properties`, then a JVM `-D` system property. A saved value, including `false`, overrides the file. Deleting that key makes the file value apply again.
 
 ### Limit displayed Job execution Log Output
 

@@ -12,7 +12,7 @@ feed:
 
 # 5.16.0 Release Notes
 
-<VidStack src="youtube/w0_-83nXMi8" poster="https://img.youtube.com/vi/w0_-83nXMi8/maxresdefault.jpg"/>
+<YouTubeEmbed src="https://www.youtube-nocookie.com/embed/w0_-83nXMi8"/>
 
 ## Overview
 

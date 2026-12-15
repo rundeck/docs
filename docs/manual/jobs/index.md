@@ -55,6 +55,80 @@ Beyond organizing jobs, groups assist in defining access control
 policy, covered in the
 [Administrator guide - Access Control Policy](/administration/security/authorization.md).
 
+### Moving Jobs to a Group (Commercial)
+
+:::enterprise
+:::
+
+:::tip Availability
+Available in Runbook Automation SaaS, and in self-hosted Runbook Automation starting in version 6.4.0.
+:::
+
+From the Jobs list, you can move up to 500 selected jobs at once into an existing group, a new group, or the top level without editing each job or exporting and re-importing definitions. You can also automate bulk moves with the [Bulk Move Jobs to a Group API](/api/index.md#bulk-move-jobs-to-a-group-commercial).
+
+:::note UI Requirement
+The **Move to Group…** bulk action requires [NextUI](/manual/nextui.md) enabled on the grouped **Jobs** page. It is not shown in the legacy Jobs view or when a project uses the Paged Job List view.
+:::
+
+To move jobs from the Jobs list:
+
+1. Open the project's **Jobs** page with [NextUI](/manual/nextui.md) enabled.
+2. Click **Job Actions** and select **Bulk Edit**.
+3. Select the jobs to move (up to 500 jobs per operation).
+4. Click **Perform Action** and select **Move to Group…**.
+5. In **Target group**, enter the destination group path using `/` to separate subgroups (for example, `ops/maintenance`), or leave the field empty to move the selected jobs to the top level. If the target group does not exist, it is created automatically.
+6. Optionally select **Overwrite existing jobs** to replace same-name jobs in the target group.
+7. Click **Move**.
+
+When the move completes, the job tree refreshes automatically, removing any source groups that no longer contain jobs, and toast notifications report the result and any warnings. If only part of the selection can be moved, valid jobs are moved and a warning notification lists the jobs that were not moved along with the failure reason.
+
+#### Behavior and Side Effects
+
+- **Preserved data**: Each moved job keeps its UUID, full job definition, options, schedule, `createdBy` and `created` audit fields, and execution history. Jobs already in the target group are skipped.
+- **Updated metadata and schedule owner**: Moving a job updates `lastModifiedBy` and `lastModified` and re-saves the job as the user performing the move. For scheduled jobs, subsequent scheduled triggers run under that user's identity and roles (see [Who a scheduled job runs as](/manual/jobs/creating-jobs.md#who-a-scheduled-job-runs-as)).
+- **SCM integration**: Moving jobs emits job modification events for [SCM Export](/manual/projects/scm/git.md#git-export-configuration). In projects configured with [SCM Import](/manual/projects/scm/git.md#git-import-configuration), a warning notification reminds you that uncommitted moves will be reverted on the next import unless committed to the repository.
+
+#### Same-Name Jobs and Overwrite
+
+Rundeck does not require job names to be unique within a group:
+
+- **Overwrite existing jobs unchecked (default)**: Moved jobs coexist with any jobs of the same name already in the target group. A warning notification lists the jobs that now share a name in that group, because Job Reference steps configured to match by name rather than UUID may run the wrong job.
+- **Overwrite existing jobs checked**: After a job moves, any pre-existing job with the same name in the target group is deleted. As with bulk job deletion, the replaced job's past executions remain in [Activity](/manual/08-activity.md) history (unlinked from the deleted job), while its job definition, statistics, and uploaded option files are removed. Jobs included in the same move selection are never deleted; if two selected jobs share a name or a selected job conflicts with another selected job already in the target group, the conflicting move fails instead.
+
+#### Permissions
+
+Moving jobs requires the following [Access Control Policy](/administration/security/authorization.md) permissions in the project context:
+
+- `update` on each selected `job` in its current group.
+- `create` and `update` on `job` matching the target group.
+- When **Overwrite existing jobs** is enabled and a same-name job exists in the target group: `delete` on both the generic `resource` (`kind: job`) and on `job` matching the target group. If the caller lacks `delete` permission on the conflicting job, the move is rejected before any changes are made.
+
+<details>
+<summary>Example ACL policy for moving jobs between groups</summary>
+
+The following project-context policy allows `ops-team` to move jobs within `ops/*` groups, including overwriting existing same-name jobs:
+
+```acl
+description: Allow moving and overwriting jobs across ops groups
+context:
+  project: my-project-name
+for:
+  resource:
+  - equals:
+      kind: job
+    allow: [read, delete]
+  job:
+  - match:
+      group: 'ops(/.*)?'
+    allow: [read, view, create, update, delete]
+by:
+  group: ops-team
+```
+
+Omit `delete` from both `resource` and `job` to allow moving jobs without permitting overwrites.
+
+</details>
+
 ## Job UUIDs
 
 When created, each new job will be assigned a unique universal identifier (UUID). If you are writing the Job definition using one of the supported formats you can assign the UUID yourself.

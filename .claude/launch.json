@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "docs-preview",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--yes", "http-server", "docs/.vuepress/dist", "-p", "8099", "-s"],
+      "port": 8099
+    }
+  ]
+}

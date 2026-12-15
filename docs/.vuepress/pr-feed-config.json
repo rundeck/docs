@@ -1,7 +1,7 @@
 {
   "lastSelfHostedRelease": {
-    "version": "6.3.0",
-    "lastSelfHostedDate": "2026-10-22",
+    "version": "6.4.0",
+    "lastSelfHostedDate": "2026-12-07",
     "lastSaasRelease": "2026-10-19",
     "lastSaasCut": "rba/6.4-RBA-20261118-c0162f2-642f814",
     "description": "Last self-hosted release version and date"

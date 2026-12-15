@@ -142,6 +142,9 @@
 
 [/api/V/project/\[PROJECT\]/jobs/export]:/api/index.md#exporting-jobs
 
+[/api/V/project/\[PROJECT\]/jobs/group/move]:/api/index.md#bulk-move-jobs-to-a-group-commercial
+[POST /api/V/project/\[PROJECT\]/jobs/group/move]:/api/index.md#bulk-move-jobs-to-a-group-commercial
+
 [/api/V/project/\[PROJECT\]/jobs/import]:/api/index.md#importing-jobs
 
 [/api/V/project/\[PROJECT\]/jobTags/query]:/api/index.md#query-project-job-tags-enterprise

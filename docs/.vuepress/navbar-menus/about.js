@@ -21,6 +21,6 @@ export default [
   },
   {
     text: 'Release Notes',
-    link: '/history/6_x/version-6.3.0.md'
+    link: '/history/6_x/version-6.4.0.md'
   }
 ]

@@ -58,7 +58,7 @@ Rundeck includes these community-contributed translations:
 |----------|-------------|----------------------|--------------|
 | **English (US)** | `en_US` | 100% (Official) | Every release |
 | **Spanish** | `es_419` | ~95% | Community maintained |
-| **French** | `fr_FR` | ~90% | Community maintained |
+| **French** | `fr_FR` | ~100% | Community maintained |
 | **Japanese** | `ja_JP` | ~85% | Community maintained |
 | **Portuguese** | `pt_BR` | ~90% | Community maintained |
 | **Chinese (Simplified)** | `zh_CN` | ~85% | Community maintained |

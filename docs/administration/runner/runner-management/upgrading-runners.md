@@ -12,7 +12,7 @@ If you are on **5.x with the Replicas feature disabled**, see [Legacy Upgrade Pr
 
 ## Before You Begin
 
-* **Maintain availability**: To keep the Runner available for tasks during the upgrade, run at least two Replicas (or have another Runner online with the exact same **Tags**). Because any Replica of a Runner can pick up its queued tasks, adding the new Replica *before* removing the old one results in no loss of availability.
+* **Maintain availability**: To keep the Runner available for tasks during the upgrade, run at least two Replicas (or have another Runner online with the exact same **Tags**). Because any Replica of a Runner can pick up tasks that have not yet been received by another Replica, adding the new Replica *before* removing the old one results in no loss of availability for newly polled work.
 * **Version alignment warning is expected**: While Replicas of a Runner temporarily run different agent versions during a rolling upgrade, the GUI displays a version-alignment warning. This is expected; it clears once all Replicas run the same version.
 * **Use the same invocation string**: When starting an upgraded Replica on a VM, use the same invocation string as the previous Replica (for example, include any proxy-host settings).
 * **Know your Replica type**: The upgrade procedure differs for [**Persistent** vs. **Ephemeral**](/administration/runner/concepts.md#ephemeral-vs-persistent-replicas) Replicas. Persistent (manual) Replicas are upgraded through the **Add Replica** workflow; Ephemeral Replicas are upgraded through your orchestration tooling (Kubernetes, auto-scaling groups, etc.).

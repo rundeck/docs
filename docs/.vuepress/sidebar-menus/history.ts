@@ -6,7 +6,7 @@ export default [
   {
     text: 'Latest Release',
     collapsible: false,
-    link: '/history/6_x/version-6.3.0.md',
+    link: '/history/6_x/version-6.4.0.md',
   },
   {
     text: 'Recent Changes',
@@ -91,7 +91,12 @@ export default [
       {
         text: 'Version 6.x',
         collapsible: true,
-        children: [          {
+        children: [          
+          {
+            text: "6.4.0",
+            link: "https://docs.rundeck.com/6.4.0/"
+          },
+          {
             text: "6.3.0",
             link: "https://docs.rundeck.com/6.3.0/"
           },
@@ -362,7 +367,7 @@ export default [
       {
         text: 'Version 3.x',
         collapsible: true,
-        children: [
+        children: [         
           {
             text: "3.4.10",
             link: "https://docs.rundeck.com/3.4.10/"

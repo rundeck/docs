@@ -14,7 +14,7 @@ feed:
 
 ## Overview
 
-<VidStack src="youtube/NLP84gRPDC0" poster="https://img.youtube.com/vi/NLP84gRPDC0/maxresdefault.jpg"/>
+<YouTubeEmbed src="https://www.youtube-nocookie.com/embed/NLP84gRPDC0"/>
 
 ::: danger Important Security Update
 

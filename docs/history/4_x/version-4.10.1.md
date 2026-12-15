@@ -18,7 +18,7 @@ Release Date: February 21, 2023
 - [Upgrade instructions](/upgrading/index.md)
 - [Watch the Live Stream Release Recap](https://youtu.be/stDTPTNZJNM)
 
-<VidStack src="youtube/stDTPTNZJNM" poster="https://img.youtube.com/vi/stDTPTNZJNM/maxresdefault.jpg"/>
+<YouTubeEmbed src="https://www.youtube-nocookie.com/embed/stDTPTNZJNM"/>
 
 ## Overview
 

@@ -14,7 +14,7 @@ feed:
 
 ## Overview
 
-<VidStack src="youtube/wQtpht0VPNg" poster="https://img.youtube.com/vi/wQtpht0VPNg/maxresdefault.jpg"/>
+<YouTubeEmbed src="https://www.youtube-nocookie.com/embed/wQtpht0VPNg"/>
     
 ### Official Support for Java 17
 

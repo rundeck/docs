@@ -292,6 +292,8 @@ Similarly, to Copy a Job definition to a new Job, press the "duplicate to a new 
 
 ![duplicate job button](/assets/img/fig0313.png)
 
+In Runbook Automation (Commercial), you can also move multiple jobs to another group in one step from the Jobs list without editing each job individually. See [Moving Jobs to a Group](/manual/jobs/index.md#moving-jobs-to-a-group-commercial).
+
 ## Exporting Job definitions
 
 Job definitions created inside the Rundeck graphical console can be

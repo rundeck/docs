@@ -13,7 +13,7 @@ feed:
 # 5.14.0 Release Notes
 
 
-<VidStack src="youtube/ZFm-DYB0STA" poster="https://img.youtube.com/vi/ZFm-DYB0STA/maxresdefault.jpg"/>
+<YouTubeEmbed src="https://www.youtube-nocookie.com/embed/ZFm-DYB0STA"/>
 
 
 ## Overview

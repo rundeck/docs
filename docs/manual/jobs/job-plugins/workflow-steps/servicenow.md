@@ -114,8 +114,12 @@ Rundeck workflow step that creates an incident
 : list assigned groups. To populate the list dynamically, credentials need to be passed at the project level (see settings below)
 - **Description (Optional)**
 : Full description of the incident
+- **Urgency list**, **Impact list**, **Priority list** (Optional)
+: JSON that populates the matching dropdown for this step, for example `{"1":"1 - High","2":"2 - Medium","3":"3 - Low"}`. Leave blank if the lists are set at project level (see settings below).
+- **Authentication** (Optional)
+: Expand the **Authentication** group to set **Server URL**, **User name** and **Password Key Storage Path** (the Key Storage path of the password) for this step only. Leave them blank if authentication is set at project or framework level.
 - **Custom Fields**
-: This is a field where you can input any additional data that you would like to be sent in the payload.
+: Any additional data to send in the payload, shown under the **Custom Fields** heading. Click **Add Custom Field**, enter a **Field Key** (for example `environment`, which must be unique in the list), and optionally a **Field Label** (if left blank, the key is shown as the label) and a **Description** (if left blank, one is generated from the key). Then enter a value for each field you added.
 
 ### Adding dynamic list data
 
@@ -156,8 +160,12 @@ Rundeck workflow step that edits an incident
 : A number representing the priority of the incident (calculated from urgency and impact).The list can be dynamically loaded using project settings (see settings below)
 - **Assignment Group (Optional)**
 : list assigned groups. To populate the list dynamically, credentials need to be passed at the project level (see settings below)
+- **Urgency list**, **Impact list**, **Priority list** (Optional)
+: JSON that populates the matching dropdown for this step, for example `{"1":"1 - High","2":"2 - Medium","3":"3 - Low"}`. Leave blank if the lists are set at project level (see settings below).
+- **Authentication** (Optional)
+: Expand the **Authentication** group to set **Server URL**, **User name** and **Password Key Storage Path** (the Key Storage path of the password) for this step only. Leave them blank if authentication is set at project or framework level.
 - **Custom Fields**
-: This is a field where you can input any additional data that you would like to be sent in the payload.
+: Any additional data to send in the payload, shown under the **Custom Fields** heading. Click **Add Custom Field**, enter a **Field Key** (for example `environment`, which must be unique in the list), and optionally a **Field Label** (if left blank, the key is shown as the label) and a **Description** (if left blank, one is generated from the key). Then enter a value for each field you added.
 
 ### Adding dynamic list data
 

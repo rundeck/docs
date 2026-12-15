@@ -36,6 +36,13 @@ For Rundeck OSS installations, use the properties listed below to configure cred
 - **Project setting**: `project.azure.keyPath`
 - **Framework Setting**: `azure.keyPath`
 
+### Adding the Node Source
+
+1. Navigate to **Project Settings** -> **Edit Nodes** and select the **Nodes** tab.
+1. Click on **Add a new Node Source** and select **Azure / VM / Resource Model**.
+1. Provide the credentials and settings described on this page.
+1. Click **Save** on the Node Source, and then **Save** again to store the project's node sources.
+
 ### Other Settings:
 
 Mapping and filter settings
@@ -43,6 +50,11 @@ Mapping and filter settings
 - **Mapping Params**: Custom mapping settings. Property mapping definitions. Specify multiple mappings in the form "attributeName.selector=selector" or "attributeName.default=value", separated by ";"
 - **Resource Groups**:  Filter using a list of allowed resource groups separated by semicolons (`;`). Eg: `RG1; RG2; RG3`.
 - **Only Running Instances**: Filter for the "Running" instances. If false, all instances will be returned.
+- **Use Azure Tags**: Export Azure VM tags as Rundeck node tags. Default: `false`.
+- **Query Node Instances in Parallel**: Query virtual machines in parallel using a fixed thread pool (up to 10 threads) instead of one at a time. Can reduce refresh time for subscriptions with many VMs. Default: `false`.
+- **Disable**: Skip this node source when loading nodes for the project. No Azure API calls are made and the source adds no nodes. Use this to turn off a broken or unwanted node source without deleting its configuration. A disabled node source is shown greyed out in the node sources list. Clear the checkbox to start loading nodes from it again. Default: `false`. This option is available in Runbook Automation.
+
+![Disable option on the Azure / VM / Resource Model node source](/assets/img/azure-node-source-disable.png)
 
 ### Mapping
 

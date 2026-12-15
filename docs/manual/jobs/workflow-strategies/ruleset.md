@@ -5,7 +5,13 @@
 
 The Ruleset Workflow Strategy allows Enterprise users to provide more complex logic around job step execution.  To use the Ruleset Strategy choose _Ruleset_ on the Workflow tab when editing a Job.
 
-![Ruleset Strategy](/assets/img/relnotes-344-rulesetdesigner.gif)
+![Ruleset Strategy](/assets/img/ruleset-workflow-panel.png)
+
+When the Ruleset strategy is selected, the Workflow tab shows a graph of the job's steps next to a **Rules** panel:
+
+1. **Graph toolbar**: the crosshair button scales the graph to fit the available space, and the **+** and **-** buttons at the bottom right of the graph zoom in and out. The pencil button lets you edit the rules by changing the graph. While you edit the graph, use **Commit** to apply your changes to the rules, or **Revert** to discard them. The toolbar buttons can be reached with the keyboard: press <kbd>Tab</kbd> to focus a button, then <kbd>Enter</kbd> or <kbd>Space</kbd> to activate it.
+2. **Divider**: drag the divider between the graph and the Rules panel to change how much room each one gets. You can also focus the divider with <kbd>Tab</kbd> and press <kbd>Left</kbd> to make the Rules panel wider, or <kbd>Right</kbd> to make it narrower (20 pixels per key press). The Rules panel is always between 25% and 75% of the total width of the graph and panel. The width is not saved, so the panel returns to its default width the next time you open the job.
+3. **Rules editor**: type or edit rules here, one rule per line. The editor shows at least 20 lines and grows as you add rules. When the rules are longer than the visible area, the panel scrolls so that every line can be reached and edited.
 
 ::: warning
 When the Workflow graph contains a large number of jobs, the job edit page may experience performance issues. Use the following setting to disable the graph renderization: `rundeck.gui.workflowGraph` set to `false`.  This can be configured without restarting the system, via [Configuration Manager](/manual/configuration-mgmt/configmgmt.md). 

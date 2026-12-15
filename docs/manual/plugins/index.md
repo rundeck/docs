@@ -32,7 +32,7 @@ To configure a plugin-suite for a project, navigate to **Project Settings** -> *
 
 ![Plugin Suite Project Settings](/assets/img/plugin-groups-project-settings.png)<br>
 
-Click on **PluginGroup+** and select the desired Plugin Suite from the list.
+Click on **+ Plugin Config** and select the desired Plugin Suite from the list.
 
 The properties for the chosen plugin-suite will now be available to configure.  Once the properties are filled in, click **Save** for that plugin-suite.  Then click **Save** at the bottom of the page:
 

@@ -102,8 +102,7 @@ The following screenshot displays the notable aspects.
 
 1. Node detail view contains an arrow that when pushed, displays the steps. Clicking on the step will show any output that step generates.
 2. Step status is shown in the second column. If all steps for that node complete, "All Steps OK " is shown, otherwise you will see "Running".
-3. The current executing step is shown in the third column.
-4. Start time and duration are displayed in the right hand columns.
+3. Start time (the node's earliest step start time) and duration are displayed in the right hand columns.
 
 ![Monitor view](/assets/img/fig0806.png)
 

@@ -18,6 +18,7 @@ These integrations allow operations teams to provide self-service mechanisms to 
 |[**Restart Azure VM**](/manual/jobs/job-plugins/node-steps/azure.md#azure-vm-restart)|Node Step|Restarts an existing virtual machine.|
 |[**Capture VM Snapshot**](/manual/jobs/job-plugins/workflow-steps/azure.md#azure-vm-capture-snapshot)|Workflow Step|Capture a snapshot of an existing virtual machine.|
 |[**Capture VM Managed Disk Snapshot**](/manual/jobs/job-plugins/workflow-steps/azure.md#azure-vm-managed-disk-capture-snapshot)|Workflow Step|Capture a snapshot of an existing virtual machine's managed disk.|
+|[**Capture VM Managed Disk Snapshot (per node)**](/manual/jobs/job-plugins/node-steps/azure.md#azure-vm-managed-disk-capture-snapshot)|Node Step|Capture a snapshot of each target node's managed disk.|
 |[**Storage Remote Copy**](/manual/jobs/job-plugins/node-steps/azure-storage.md#remote-copy)|Node Step|Copy files between Azure Storage containers or a local filesystem.|
 |[**Storage Remove Blobs**](/manual/jobs/job-plugins/node-steps/azure-storage.md#remove-blobs)|Node Step|Remove blobs from an Azure Storage container.|
 |[**Storage List Blobs**](/manual/jobs/job-plugins/node-steps/azure-storage.md#list-blobs)|Node Step|List the blobs in an Azure Storage container.|
@@ -112,7 +113,7 @@ Use the following steps to configure authentication for the Azure plugins for a 
 1. In the specific project, click on **Project Settings** in the lower left.
 2. Click on **Edit Configuration** then click on **Plugins**.
    ![Plugin Suite Project Settings](/assets/img/plugin-groups-project-settings.png)<br>
-3. Click on **+PluginGroup**.
+3. Click on **+ Plugin Config**.
 4. Select **Azure** from the list.
 5. Click **Select** next to the **Azure API Key** field.
 6. Click **+ Add or Upload a Keys**
