@@ -115,6 +115,7 @@ context:
 ```
 
 - Change **`my-user-group-name`** in the above ACL policy to the name of the user group that needs to have these permissions.
+- To view, add or remove Replicas from within the Project, see [Managing Replicas](/administration/runner/runner-management/managing-replicas.md#permissions).
 
 </details>
 
