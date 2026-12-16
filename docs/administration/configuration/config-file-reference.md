@@ -534,6 +534,40 @@ Configure authentication, session management, and security policies.
 - **Recommended:** Use API tokens with `rd` tool to avoid session conflicts
 - API token usage doesn't count against session limits
 
+#### Upload Size Limits
+
+**Purpose:** Prevent Denial-of-Service through oversized file uploads to Key Storage and Access Control endpoints (CWE-770).
+
+| Property | Default | Description |
+|----------|---------|-------------|
+| `rundeck.security.upload.keystorage.maxsize` | `2MB` | Maximum size of one file uploaded to Key Storage (system or project keys) |
+| `rundeck.security.upload.acl.maxsize` | `2MB` | Maximum size of one Access Control policy file upload (system or project) |
+
+**Value format:** File size string such as `2MB`, `512KB`, or a byte count. Invalid or non-positive values fall back to the `2MB` default.
+
+**How it works:**
+- A servlet filter checks the declared `Content-Length` before the body is parsed. If the size exceeds the limit the request is rejected with HTTP **413** and a JSON error (`api.error.upload.filesize`).
+- The limits apply to the Key Storage API (`POST`/`PUT /api/{version}/storage/keys/...`), the Key Storage UI upload, and the Access Control API and UI for both system and project policies.
+- Each limit is independent — changing one does not affect the other.
+- The global Grails multipart limit (`grails.controllers.upload.maxFileSize`) is unchanged; job imports, plugin uploads, and project archives are not affected by these properties.
+
+**Dynamic configuration (no restart required):**
+
+Both properties are available in System Configuration under **Security → Advanced**. Changes take effect on the next upload without restarting Rundeck.
+
+```properties
+# Examples
+rundeck.security.upload.keystorage.maxsize=2MB
+rundeck.security.upload.acl.maxsize=2MB
+
+# Raise the Key Storage limit to 10MB
+rundeck.security.upload.keystorage.maxsize=10MB
+```
+
+::: tip
+If your Key Storage backend holds certificates or large key bundles, raise `rundeck.security.upload.keystorage.maxsize` to the size you need. Keep it as low as practical to limit resource consumption.
+:::
+
 #### Additional Security Settings
 
 | Property | Default | Description |

@@ -52,6 +52,12 @@ In Runbook Automation you can also see an "Access Levels" tab, which allows test
 
 The Project context Access Control page is similar to the System Access Control page, but has no entries for local filesystem policies.
 
+## Upload Size Limit
+
+ACL policy file uploads are limited to **2MB** by default. Uploads exceeding the limit are rejected with HTTP 413. Configure the limit with `rundeck.security.upload.acl.maxsize` in `rundeck-config.properties` or through **System Configuration → Security → Advanced**. Changes apply without a restart.
+
+See the [Configuration File Reference](/administration/configuration/config-file-reference.md#upload-size-limits) for details.
+
 ## Editing ACL Policies
 
 Choose "Edit" or "Create" to modify an ACL Policy.
