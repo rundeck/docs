@@ -83,9 +83,9 @@ The screenshot below displays the elements of the summary view for a completed e
 1. Execution status icon is green with a check mark to indicate it was successful. Unsuccessful executions are red.
 2. Action buttons. Press the "Run Again..." button to re-run the execution.
 3. Box score about executed node steps:
-   - COMPLETE: number of nodes that ran all steps,
+   - COMPLETE: number of nodes that ran all steps. Steps that were skipped by a conditional step count as complete,
    - FAILED: number of nodes with failed steps,
-   - INCOMPLETE: number of nodes with some steps that were not started,
+   - INCOMPLETE: number of nodes with some steps that were never started (skipped steps are not counted),
    - NOT STARTED: number of nodes with all steps that were not started.
 
 ![Summary: Completed](/assets/img/fig0801.png)
@@ -116,7 +116,12 @@ The Report view is similar to the Monitor view, displaying node and step informa
 
 ![Report view](/assets/img/fig0807.png)
 
-On a completed execution with status `SUCCEEDED`, a **Hide incomplete nodes** checkbox is available in the Nodes view and in the Log Output settings drawer. Enabling **Hide incomplete nodes** hides nodes whose unrun steps were skipped (where all executed steps on the node succeeded) from the Nodes list and filters their log entries from the Log Output view, without changing the summary completion counts. The toggle state is synchronized between both views.
+On a completed execution with status `SUCCEEDED`, two checkboxes are available in the Nodes view:
+
+- **Hide incomplete nodes** hides nodes with steps that did not run: nodes where every step was skipped, and nodes that were never started or only partly run. It also filters those nodes' log entries from the Log Output view, including the output of any steps that did run on a partly-run node. The summary completion counts do not change. The checkbox is also available in the Log Output settings drawer, and its state is synchronized between both views. It is disabled when the execution did not succeed.
+- **Hide skipped steps** hides the rows of skipped steps within each node.
+
+Skipped steps are shown with a neutral **Skipped** state, not as **Not Started**. See [Conditional Logic](/manual/jobs/conditional-logic.md#skipped-steps).
 
 ![Hide incomplete nodes checkbox on the execution Report view](/assets/img/execution-hide-incomplete-nodes.png)
 
