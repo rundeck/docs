@@ -67,8 +67,6 @@ Terminate the VM instance.
 
 ![Oracle VM Terminate step configuration](/assets/img/oracle-vm-terminate.png)
 
-In the step list, this step is currently shown as **Oracle / VM / Teminate** (spelled that way).
-
 :::danger
  Be very careful when using this step.  It would be possible to remove a lot of instances by mistake if the node filter is too broad.
 :::
