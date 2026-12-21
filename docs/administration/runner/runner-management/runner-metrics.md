@@ -104,10 +104,11 @@ Use the metrics together to answer three questions:
 2. **How often are timeouts actually happening?** `runner.server.report.timeout.count` increments once per user-visible failure.
 3. **Where is the time being spent?** Compare `runner.server.report.runner_network_delay` (Runner batching + HTTP) against `runner.server.report.end_to_end_latency` (the full path). A large gap between them points to a backed-up server-side queue; a high `runner_network_delay` with healthy server queues points to a saturated Runner or network.
 
-To distinguish the two Runner-side bottlenecks:
+To distinguish the Runner-side causes:
 
 - **Operation queue saturation** — `runner.operations.pool.utilization` at `1.0` with a rising `runner.operations.queue_wait_time` means operations are waiting for a worker thread and have not started reporting yet. Increase [`runner.operations.maxRunning`](/administration/runner/runner-config.md#runner-operations-maxrunning).
 - **Report backlog** — a rising `runner.reporter.queue.size.total` and `runner.reporter.max_delivery_delay_seconds` while operations are running means reports are produced faster than they are flushed. Tune [report delivery](/administration/runner/runner-config.md#report-delivery).
+- **Invocation polling failure** — if `runner.server.report.timeout.count` increments while `runner.operations.pool.utilization` and `runner.reporter.queue.size.total` remain low, the Runner may have failed to fetch an oversized invocation payload (over 10 MiB) from the server. Check the Runner logs for `ContentLengthExceededException` or `ReadTimeoutException` and raise `micronaut.http.client.max-content-length`, `micronaut.http.client.read-timeout`, and `micronaut.http.client.read-idle-timeout` under [HTTP client tuning](/administration/runner/runner-config.md#http-client-tuning).
 
 ## Suggested alerts
 
