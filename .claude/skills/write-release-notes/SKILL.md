@@ -133,6 +133,7 @@ If the user provides `--from-version`, pass it explicitly (Phase 2 explicit form
 | `Tag X.Y.Z not found` in final mode | Create the tag first (Phase 2). |
 | `GH_API_TOKEN environment variable is not set` | Create `.env` with a GitHub token with `repo` scope. |
 | No PRs found | Verify tags exist, PRs are merged (not just closed), and carry `release-notes/include`. |
+| Patch tag lists commits but 0 PRs | Those commits are cherry-picks. The finder follows `(cherry picked from commit <sha>)` back to the original PR. A commit with no trailer and no associated PR (packaging bumps, for example) is skipped. |
 | Warnings about `docs` / `ansible-plugin` repos | Expected — those repos do not use version tags; they are skipped gracefully. |
 
 ## Checklist
