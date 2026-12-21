@@ -258,7 +258,12 @@ export async function fetchPRsBetweenTags(octokit, owner, repo, fromVersion, toV
         resolved.push(...await mergedPrNumbersForCommit(octokit, owner, repo, sha));
       }
       if (resolved.length === 0) {
-        // Original SHA was rewritten. The squash subject still names the PR.
+        // Source commit has no merged PR. The cherry-pick itself may belong to a
+        // merged backport PR, which GitHub associates with this SHA.
+        resolved = await mergedPrNumbersForCommit(octokit, owner, repo, commit.sha);
+      }
+      if (resolved.length === 0) {
+        // Both SHAs were rewritten. The squash subject still names the PR.
         resolved = squashPrNumbersFromSubject(message);
       }
       if (resolved.length > 0) {
