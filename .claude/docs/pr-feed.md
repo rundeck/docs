@@ -338,10 +338,11 @@ This script follows the same patterns as `notes.mjs`:
 ## Technical Details
 
 ### Merge Strategy Support
-The script handles all three GitHub merge strategies:
+The script handles GitHub merge strategies and release-branch cherry-picks:
 1. **Merge commits**: Detected via "Merge pull request #X" in commit message
 2. **Squash merges**: Detected via `listPullRequestsAssociatedWithCommit` API
 3. **Rebase merges**: Each rebased commit is associated with its PR via GitHub API
+4. **Cherry-picks** (`git cherry-pick -x`, the usual patch-release path): The commit on the release tag is a new SHA, so it is not associated with the original pull request. The finder follows each `(cherry picked from commit <sha>)` trailer and looks up that source SHA. If the source commit was rewritten, it falls back to a squash subject such as `(#10830)`. The `rc-backport-<previous version>-applied` exclude still drops fixes that already shipped in the baseline.
 
 ### SaaS Cut Tag Parsing
 The `lastSaasCut` tag follows the format: `rba/${vNum}-RBA-${vDate}-${coreSha}-${proSha}`

@@ -112,6 +112,64 @@ async function fetchPRsByMilestone(octokit, owner, repo, milestone, includeLabel
 }
 
 /**
+ * SHAs recorded by `git cherry-pick -x`.
+ * Patch releases land these commits on the release branch, so the new SHA
+ * is not part of the original pull request.
+ * @param {string} message - Full commit message
+ * @returns {string[]} Source SHAs, oldest first
+ */
+export function cherryPickSourceShas(message) {
+  if (!message) return [];
+  const shas = [];
+  const re = /\(cherry picked from commit ([0-9a-f]{7,40})\)/gi;
+  let match;
+  while ((match = re.exec(message)) !== null) {
+    shas.push(match[1]);
+  }
+  return shas;
+}
+
+/**
+ * Pull request numbers GitHub appends to a squash-merge subject, e.g. `(#10830)`.
+ * Only the subject line is scanned. Mentions in the body are not the merged PR.
+ * @param {string} message - Full commit message
+ * @returns {number[]}
+ */
+export function squashPrNumbersFromSubject(message) {
+  if (!message) return [];
+  const subject = message.split('\n', 1)[0];
+  const numbers = [];
+  const re = /\(#(\d+)\)/g;
+  let match;
+  while ((match = re.exec(subject)) !== null) {
+    numbers.push(parseInt(match[1], 10));
+  }
+  return numbers;
+}
+
+/**
+ * Merged pull requests that contain this commit SHA.
+ * @param {Object} octokit - Initialized Octokit instance
+ * @param {string} owner - Repository owner
+ * @param {string} repo - Repository name
+ * @param {string} sha - Commit SHA
+ * @returns {Promise<number[]>}
+ */
+async function mergedPrNumbersForCommit(octokit, owner, repo, sha) {
+  try {
+    const { data: associatedPRs } = await octokit.rest.repos.listPullRequestsAssociatedWithCommit({
+      owner,
+      repo,
+      commit_sha: sha
+    });
+    return associatedPRs.filter(pr => pr.merged_at).map(pr => pr.number);
+  } catch (error) {
+    console.debug(`    Debug: Could not fetch associated PRs for commit ${sha}: ${error.message}`);
+    return [];
+  }
+}
+
+/**
  * Fetch PRs merged between two tags using git comparison
  * @param {Object} octokit - Initialized Octokit instance
  * @param {string} owner - Repository owner
@@ -181,36 +239,42 @@ export async function fetchPRsBetweenTags(octokit, owner, repo, fromVersion, toV
     return await fetchPRsByMilestone(octokit, owner, repo, milestone, includeLabels, excludeLabels);
   }
   
-  // Extract PR numbers from merge commits
+  // Extract PR numbers from merge commits, squash merges, and cherry-picks.
+  // Patch branches receive `git cherry-pick -x` commits. Those SHAs are not part of
+  // the original PR, so resolve `(cherry picked from commit <sha>)` back to it.
   const prNumbers = new Set();
   for (const commit of comparison.data.commits) {
-    // Check for standard merge commit pattern
-    const match = commit.commit.message.match(/Merge pull request #(\d+)/);
-    if (match) {
-      prNumbers.add(parseInt(match[1]));
-    } else {
-      // For squash merges or other commits, check if they're associated with a PR
-      try {
-        const { data: associatedPRs } = await octokit.rest.repos.listPullRequestsAssociatedWithCommit({
-          owner,
-          repo,
-          commit_sha: commit.sha
-        });
-        
-        // Add any merged PRs associated with this commit
-        associatedPRs.forEach(pr => {
-          if (pr.merged_at) {
-            prNumbers.add(pr.number);
-          }
-        });
-      } catch (error) {
-        // Log errors for individual commits at debug level to aid troubleshooting
-        console.debug(`    Debug: Could not fetch associated PRs for commit ${commit.sha}: ${error.message}`);
+    const message = commit.commit.message || '';
+    const mergeMatch = message.match(/Merge pull request #(\d+)/);
+    if (mergeMatch) {
+      prNumbers.add(parseInt(mergeMatch[1], 10));
+      continue;
+    }
+
+    const sourceShas = cherryPickSourceShas(message);
+    let resolved = [];
+    if (sourceShas.length > 0) {
+      for (const sha of sourceShas) {
+        resolved.push(...await mergedPrNumbersForCommit(octokit, owner, repo, sha));
       }
+      if (resolved.length === 0) {
+        // Original SHA was rewritten. The squash subject still names the PR.
+        resolved = squashPrNumbersFromSubject(message);
+      }
+      if (resolved.length > 0) {
+        const unique = [...new Set(resolved)].map(n => `#${n}`).join(', ');
+        console.log(`    Cherry-pick ${commit.sha.slice(0, 9)} resolved to ${unique}`);
+      }
+    } else {
+      resolved = await mergedPrNumbersForCommit(octokit, owner, repo, commit.sha);
+    }
+
+    for (const number of resolved) {
+      prNumbers.add(number);
     }
   }
   
-  console.log(`  Found ${prNumbers.size} unique PRs (including squash merges)`);
+  console.log(`  Found ${prNumbers.size} unique PRs (including squash merges and cherry-picks)`);
   
   // Fetch full PR data and filter by labels
   // Use batched parallel requests to improve performance and respect rate limits
