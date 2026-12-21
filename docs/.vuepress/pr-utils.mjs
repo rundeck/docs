@@ -130,7 +130,7 @@ export function cherryPickSourceShas(message) {
 }
 
 /**
- * Pull request numbers GitHub appends to a squash-merge subject, e.g. `(#10830)`.
+ * Pull request number GitHub appends as a squash-merge subject suffix, e.g. `(#10830)`.
  * Only the subject line is scanned. Mentions in the body are not the merged PR.
  * @param {string} message - Full commit message
  * @returns {number[]}
@@ -138,13 +138,8 @@ export function cherryPickSourceShas(message) {
 export function squashPrNumbersFromSubject(message) {
   if (!message) return [];
   const subject = message.split('\n', 1)[0];
-  const numbers = [];
-  const re = /\(#(\d+)\)/g;
-  let match;
-  while ((match = re.exec(subject)) !== null) {
-    numbers.push(parseInt(match[1], 10));
-  }
-  return numbers;
+  const match = subject.match(/\(#(\d+)\)\s*$/);
+  return match ? [parseInt(match[1], 10)] : [];
 }
 
 /**
