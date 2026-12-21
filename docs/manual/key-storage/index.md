@@ -54,6 +54,17 @@ After the key has been saved, the browser will be updated.
 
 ![Key Storage page listing](/assets/img/fig0725.png)
 
+### Upload Size Limit
+
+By default, each Key Storage upload is limited to **2MB**. Oversized API uploads return HTTP 413; oversized UI uploads may instead redirect with an error message. The limit is configured with `rundeck.security.upload.keystorage.maxsize` in `rundeck-config.properties` or through **System Configuration → Security → Advanced**. Changes saved through System Configuration apply on the next upload without a restart. Edits to `rundeck-config.properties` require a restart or a supported live configuration refresh.
+
+```properties
+# Raise the limit to 10MB
+rundeck.security.upload.keystorage.maxsize=10MB
+```
+
+See the [Configuration File Reference](/administration/configuration/config-file-reference.md#upload-size-limits) for details.
+
 ### Add Private Key with File
 
 ![Key Storage file upload](/assets/img/fig0728.png)
