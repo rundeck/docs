@@ -42,13 +42,13 @@
     "@vuepress/plugin-register-components": "2.0.0-rc.138",
     "@vuepress/plugin-remove-pwa": "2.0.0-rc.138",
     "@vuepress/theme-default": "2.0.0-rc.139",
-    "dotenv": "^18.0.8",
+    "dotenv": "^18.0.10",
     "markdown-it-deflist": "^4.0.0",
     "markdown-it-implicit-figures": "^0.12.0",
     "nunjucks": "^3.2.4",
     "path": "^0.12.7",
-    "plyr": "^3.7.8",
-    "postcss": "^8.5.25",
+    "plyr": "^3.8.5",
+    "postcss": "^8.5.35",
     "sass-embedded": "^1.79.4",
     "semver-compare": "^1.0.0",
     "vue": "^3.5.47",
@@ -56,7 +56,7 @@
     "vuepress-plugin-autometa": "0.1.13",
     "vuepress-plugin-components": "2.0.0-rc.111",
     "vuepress-theme-hope": "2.0.0-rc.111",
-    "yargs": "^18.1.0"
+    "yargs": "^18.2.1"
   },
   "overrides": {
     "@vuepress/client": "$vuepress",
