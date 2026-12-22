@@ -3,70 +3,28 @@
   <title>Rundeck Development Updates</title>
   <link href="https://docs.rundeck.com/feeds/development.xml" rel="self" />
   <link href="https://docs.rundeck.com/docs" />
-  <updated>2026-11-23T15:47:46.603Z</updated>
+  <updated>2026-12-09T22:20:07.522Z</updated>
   <id>https://docs.rundeck.com/feeds/development</id>
   <subtitle>New features and fixes available in Runbook Automation SaaS ahead of the next self-hosted release</subtitle>
   <entry>
-    <title>Register the webhook template cache feature</title>
+    <title>Drop client-supplied loghtml from imported execution logs</title>
     <link href="https://docs.rundeck.com/docs/history/updates/" />
-    <id>rundeck-pr-rundeck-10805</id>
-    <updated>2026-11-17T19:06:42.000Z</updated>
-    <content type="text">Register the webhook template cache feature (Merged: Nov 17, 2026)</content>
+    <id>rundeck-pr-rundeck-10821</id>
+    <updated>2026-12-09T18:00:42.000Z</updated>
+    <content type="text">Drop client-supplied loghtml from imported execution logs (Merged: Dec 9, 2026)</content>
   </entry>
   <entry>
-    <title>Preserve log-filter data from proxied workflow steps</title>
+    <title>Reject webhook updates that keep an unauthorized auth</title>
     <link href="https://docs.rundeck.com/docs/history/updates/" />
-    <id>rundeck-pr-rundeck-10771</id>
-    <updated>2026-11-11T16:10:25.000Z</updated>
-    <content type="text">Preserve log-filter data from proxied workflow steps (Merged: Nov 11, 2026)</content>
+    <id>rundeck-pr-rundeck-10829</id>
+    <updated>2026-12-09T18:00:01.000Z</updated>
+    <content type="text">Reject webhook updates that keep an unauthorized auth (Merged: Dec 9, 2026)</content>
   </entry>
   <entry>
-    <title>Include file, node source and project name in node source error logs</title>
+    <title>Omit jobDeleted from execution JSON before API v57</title>
     <link href="https://docs.rundeck.com/docs/history/updates/" />
-    <id>rundeck-pr-rundeck-10784</id>
-    <updated>2026-11-11T12:56:39.000Z</updated>
-    <content type="text">Include file, node source and project name in node source error logs (Merged: Nov 11, 2026)</content>
-  </entry>
-  <entry>
-    <title>Accept numeric, boolean and plain map entries in remote option values</title>
-    <link href="https://docs.rundeck.com/docs/history/updates/" />
-    <id>rundeck-pr-rundeck-10783</id>
-    <updated>2026-11-11T12:45:04.000Z</updated>
-    <content type="text">Accept numeric, boolean and plain map entries in remote option values (Merged: Nov 11, 2026)</content>
-  </entry>
-  <entry>
-    <title>Linux and Cygwin line endings</title>
-    <link href="https://docs.rundeck.com/docs/history/updates/" />
-    <id>rundeck-pr-rundeck-10777</id>
-    <updated>2026-11-10T17:52:59.000Z</updated>
-    <content type="text">Linux and Cygwin line endings (Merged: Nov 10, 2026)</content>
-  </entry>
-  <entry>
-    <title>Bypass the replica query cache</title>
-    <link href="https://docs.rundeck.com/docs/history/updates/" />
-    <id>rundeck-pr-rundeckpro-5171</id>
-    <updated>2026-10-27T14:27:53.000Z</updated>
-    <content type="text">Bypass the replica query cache (Merged: Oct 27, 2026)</content>
-  </entry>
-  <entry>
-    <title>Restrict Git SCM remotes and hide transport errors</title>
-    <link href="https://docs.rundeck.com/docs/history/updates/" />
-    <id>rundeck-pr-rundeck-10688</id>
-    <updated>2026-10-15T15:10:15.000Z</updated>
-    <content type="text">Restrict Git SCM remotes and hide transport errors (Merged: Oct 15, 2026)</content>
-  </entry>
-  <entry>
-    <title>Keep exit code for workflow step plugins on remote runner</title>
-    <link href="https://docs.rundeck.com/docs/history/updates/" />
-    <id>rundeck-pr-rundeckpro-5131</id>
-    <updated>2026-10-13T22:01:50.000Z</updated>
-    <content type="text">Keep exit code for workflow step plugins on remote runner (Merged: Oct 13, 2026)</content>
-  </entry>
-  <entry>
-    <title>Keep failureData when a workflow step plugin fails</title>
-    <link href="https://docs.rundeck.com/docs/history/updates/" />
-    <id>rundeck-pr-rundeck-10691</id>
-    <updated>2026-10-13T20:20:49.000Z</updated>
-    <content type="text">Keep failureData when a workflow step plugin fails (Merged: Oct 13, 2026)</content>
+    <id>rundeck-pr-rundeck-10830</id>
+    <updated>2026-12-09T15:39:14.000Z</updated>
+    <content type="text">Omit jobDeleted from execution JSON before API v57 (Merged: Dec 9, 2026)</content>
   </entry>
 </feed>
